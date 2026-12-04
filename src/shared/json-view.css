@@ -1,0 +1,99 @@
+.tok-number,
+.tok-literal {
+  color: var(--accent);
+}
+
+.tok-string {
+  color: var(--green);
+}
+
+.tok-string a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tok-punct {
+  color: var(--muted);
+}
+
+.tok-key {
+  color: var(--fg-2);
+}
+
+.json-line {
+  padding-inline-start: calc(var(--depth) * 2ch + 4ch);
+  border-radius: 4px;
+  text-indent: calc(var(--depth) * -2ch - 4ch);
+}
+
+.json-line[role="treeitem"]:hover {
+  background: var(--hover);
+}
+
+.json-line[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.json-line:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.json-toggle,
+.json-gap {
+  display: inline-block;
+  width: 2ch;
+  height: 1lh;
+  vertical-align: top;
+}
+
+.json-toggle {
+  background: currentColor;
+  color: var(--faint);
+  cursor: pointer;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='m9 18l6-6l-6-6'/%3E%3C/svg%3E") center / 12px no-repeat;
+  rotate: 90deg;
+  transition: rotate 150ms var(--ease-out);
+}
+
+.json-toggle:hover {
+  color: var(--fg);
+}
+
+.json-fold {
+  display: none;
+  cursor: pointer;
+}
+
+.json-fold::before {
+  content: "\2026" attr(data-close);
+  color: var(--muted);
+}
+
+.json-fold::after {
+  content: "  " attr(data-count);
+  color: var(--faint);
+}
+
+.collapsed > .json-line > .json-toggle {
+  rotate: 0deg;
+}
+
+.collapsed > .json-line > .json-fold {
+  display: inline;
+}
+
+.collapsed > .json-children,
+.collapsed > .json-close {
+  display: none;
+}
+
+::highlight(mytools-find) {
+  background-color: var(--amber-bg);
+}
+
+::highlight(mytools-find-current) {
+  background-color: var(--accent);
+  color: var(--bg);
+}

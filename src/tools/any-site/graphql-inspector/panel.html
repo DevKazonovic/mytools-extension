@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GraphQL</title>
+    <link rel="stylesheet" href="/shared/ui.css">
+    <link rel="stylesheet" href="/shared/json-view.css">
+    <link rel="stylesheet" href="panel.css">
+  </head>
+  <body class="panel">
+    <header class="panel-toolbar" id="toolbar">
+      <div class="segmented" role="radiogroup" aria-label="Show">
+        <label><input type="radio" name="view" value="requests"><span>Requests</span></label>
+        <label><input type="radio" name="view" value="sockets"><span>WebSocket</span></label>
+      </div>
+      <div class="toolbar-group" id="requests-tools">
+        <input class="input panel-filter" id="filter" type="search" placeholder="Filter operations" aria-label="Filter operations" aria-describedby="panel-error" autocomplete="off" spellcheck="false">
+        <div class="segmented" role="radiogroup" aria-label="Filter by">
+          <label title="Match operation names"><input type="radio" name="search" value="name"><span>Names</span></label>
+          <label title="Match anywhere in the request, its headers and its response"><input type="radio" name="search" value="text"><span>Everything</span></label>
+        </div>
+        <label class="toggle" title="Read the filter as a regular expression"><input class="switch" type="checkbox" name="regex"><span>Regex</span></label>
+        <label class="toggle" title="Show the operations that do not match the filter"><input class="switch" type="checkbox" name="invert"><span>Invert</span></label>
+        <label class="toggle" title="Keep requests when the page reloads or opens another page"><input class="switch" type="checkbox" name="preserveLog"><span>Preserve log</span></label>
+        <label class="toggle" title="Put the latest request at the top"><input class="switch" type="checkbox" name="newestFirst"><span>Newest first</span></label>
+        <button class="button small" type="button" id="clear">Clear</button>
+      </div>
+      <div class="toolbar-group" id="sockets-tools" hidden>
+        <input class="input panel-filter" id="socket-filter" type="search" placeholder="Filter socket addresses" aria-label="Filter socket addresses" autocomplete="off" spellcheck="false">
+        <label class="toggle" title="Show each message in full instead of its first line"><input class="switch" type="checkbox" name="fullMessages"><span>Show full messages</span></label>
+      </div>
+    </header>
+    <p class="form-error panel-error" id="panel-error" role="alert" hidden></p>
+
+    <main class="panel-main" id="requests">
+      <section class="panel-list" aria-label="GraphQL operations">
+        <table class="ops" id="ops">
+          <thead>
+            <tr>
+              <th class="col-name">Operation</th>
+              <th class="col-url">URL</th>
+              <th class="col-status">Status</th>
+              <th class="col-size num">Size</th>
+              <th class="col-time num">Time</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="state panel-state" id="empty" hidden>
+          <p class="state-title">No GraphQL requests yet</p>
+          <p class="state-text">Requests show here as the page sends them. Reload the page to see the ones it sent while loading.</p>
+          <div class="state-actions">
+            <button class="button small" type="button" data-reload>Reload page</button>
+          </div>
+        </div>
+        <div class="state panel-state" id="no-match" hidden>
+          <p class="state-title" id="no-match-title" dir="auto"></p>
+          <div class="state-actions">
+            <button class="button small" type="button" id="clear-filter">Clear filter</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail" id="detail" aria-labelledby="detail-name" hidden>
+        <header class="detail-bar">
+          <h1 class="sr-only" id="detail-name" dir="auto"></h1>
+          <div class="segmented detail-tabs" role="radiogroup" aria-label="Details">
+            <label><input type="radio" name="tab" value="headers"><span>Headers</span></label>
+            <label><input type="radio" name="tab" value="request"><span>Request</span></label>
+            <label><input type="radio" name="tab" value="response"><span>Response</span></label>
+            <label><input type="radio" name="tab" value="raw"><span>Raw</span></label>
+            <label id="tracing-tab"><input type="radio" name="tab" value="tracing"><span>Tracing</span></label>
+          </div>
+          <button class="button small detail-curl" type="button" id="curl">Copy as cURL</button>
+          <button class="icon-button detail-close" type="button" id="close" aria-label="Close" title="Close (Esc)">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div class="detail-tools" id="detail-tools" hidden></div>
+        <div class="detail-body" id="detail-body"></div>
+        <div class="detail-path" id="detail-path" hidden>
+          <code class="path-text" dir="ltr"></code>
+          <div class="detail-actions">
+            <button class="button small" type="button">Copy path</button>
+            <button class="button small" type="button">Copy value</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main class="panel-main" id="sockets" hidden>
+      <section class="panel-list" aria-label="WebSocket connections">
+        <table class="ops" id="socket-table">
+          <thead>
+            <tr>
+              <th class="col-name">Address</th>
+              <th class="col-status">Status</th>
+              <th class="col-time num">Messages</th>
+            </tr>
+          </thead>
+          <tbody id="socket-rows"></tbody>
+        </table>
+        <div class="state panel-state" id="socket-empty" hidden>
+          <p class="state-title">No WebSocket connections yet</p>
+          <p class="state-text">Connections show here once the page opens one, with every message sent and received since DevTools opened. Reload the page to catch the ones it opened while loading.</p>
+          <div class="state-actions">
+            <button class="button small" type="button" data-reload>Reload page</button>
+          </div>
+        </div>
+        <div class="state panel-state" id="socket-no-match" hidden>
+          <p class="state-title" id="socket-no-match-title" dir="auto"></p>
+          <div class="state-actions">
+            <button class="button small" type="button" id="clear-socket-filter">Clear filter</button>
+          </div>
+        </div>
+        <div class="state state-error panel-state" id="socket-failed" hidden>
+          <p class="state-title">MyTools could not read the connections</p>
+          <p class="state-detail" id="socket-failed-detail" dir="auto"></p>
+        </div>
+      </section>
+
+      <section class="detail" id="socket-detail" aria-labelledby="socket-name" hidden>
+        <header class="detail-head">
+          <div class="detail-top">
+            <div class="detail-title">
+              <h1 id="socket-name" dir="auto"></h1>
+            </div>
+            <button class="icon-button" type="button" id="socket-close" aria-label="Close" title="Close (Esc)">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <p class="detail-meta" id="socket-meta"></p>
+        </header>
+        <div class="detail-body" id="socket-body"></div>
+        <div class="detail-path" id="socket-path" hidden>
+          <code class="path-text" dir="ltr"></code>
+          <div class="detail-actions">
+            <button class="button small" type="button">Copy path</button>
+            <button class="button small" type="button">Copy value</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="panel.js" type="module"></script>
+  </body>
+</html>

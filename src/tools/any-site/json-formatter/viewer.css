@@ -1,0 +1,102 @@
+html:has(> body.json-page) {
+  scroll-padding-block: 64px;
+}
+
+body.json-page {
+  display: block;
+  width: auto;
+  min-height: 100vh;
+  padding: 0;
+}
+
+body.json-page > :not(#json-formatter) {
+  display: none !important;
+}
+
+.json-app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.json-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 16px;
+  border-block-end: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.json-find {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.json-find .input {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 360px;
+  height: 30px;
+  margin-inline-end: 4px;
+}
+
+.json-count {
+  margin-inline-start: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.json-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.json-body {
+  min-width: 0;
+  padding: 12px 16px 24px;
+}
+
+.json-body .code {
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+}
+
+.json-raw {
+  unicode-bidi: plaintext;
+}
+
+.json-path {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 16px;
+  border-block-start: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.json-path-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--fg-2);
+  font: 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}

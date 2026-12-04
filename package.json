@@ -1,0 +1,21 @@
+{
+  "name": "mytools-extension",
+  "private": true,
+  "description": "A Chrome extension with tools for the page you are on: screenshots, a color picker, cookie exports, a GraphQL inspector, a JSON formatter and GitHub tools.",
+  "license": "MIT",
+  "author": "DevKazonovic",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DevKazonovic/mytools-extension.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "assets": "node scripts/generate-store-assets.js",
+    "cws-token": "node --env-file-if-exists=.env scripts/cws-token.js",
+    "cws-listing": "node --env-file-if-exists=.env scripts/cws-listing.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.0.0"
+  }
+}

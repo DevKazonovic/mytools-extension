@@ -1,0 +1,45 @@
+.mytools-file-list-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  color: var(--fgColor-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--borderRadius-medium);
+  cursor: pointer;
+}
+
+.mytools-file-list-button:hover {
+  color: var(--fgColor-default);
+  background: var(--bgColor-neutral-muted);
+}
+
+.mytools-file-list-button:focus-visible {
+  outline: 2px solid var(--focus-outlineColor);
+  outline-offset: -2px;
+}
+
+.mytools-file-list-button .octicon-chevron-right {
+  transform: rotate(90deg);
+}
+
+.mytools-file-list-button[aria-expanded='false'] .octicon-chevron-right {
+  transform: none;
+}
+
+.mytools-file-list-button[aria-expanded='false']:dir(rtl) .octicon-chevron-right {
+  transform: rotate(180deg);
+}
+
+[data-mytools-file-list='collapsed'] > [data-testid='directory-content'] {
+  display: none;
+}
+
+[data-mytools-file-list='collapsed'] > :has([data-testid='latest-commit-details']) {
+  border-end-start-radius: var(--borderRadius-medium);
+  border-end-end-radius: var(--borderRadius-medium);
+}

@@ -1,0 +1,71 @@
+body.capture {
+  align-content: start;
+  width: auto;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 32px 24px 48px;
+  gap: 20px;
+}
+
+.capture-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.capture-heading {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.capture-heading .title {
+  overflow-wrap: anywhere;
+}
+
+.capture .running {
+  max-width: 420px;
+}
+
+.shots {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.shots img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+}
+
+@media print {
+  body.capture {
+    max-width: none;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .capture-head,
+  .capture .running,
+  .capture .state,
+  .capture .note {
+    display: none !important;
+  }
+
+  .shots {
+    gap: 0;
+  }
+
+  .shots img {
+    width: 100% !important;
+    border: 0;
+    border-radius: 0;
+  }
+}

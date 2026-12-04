@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Screenshot</title>
+    <link rel="stylesheet" href="/shared/ui.css">
+    <link rel="stylesheet" href="capture.css">
+  </head>
+  <body class="capture">
+    <header class="capture-head">
+      <div class="capture-heading">
+        <h1 class="title" id="capture-title" dir="auto">Screenshot</h1>
+        <p class="note" id="capture-meta" hidden></p>
+      </div>
+      <div class="actions" id="capture-actions" hidden>
+        <button class="button primary" type="button" id="capture-save-png">Save PNG</button>
+        <button class="button" type="button" id="capture-save-jpeg">Save JPEG</button>
+        <button class="button" type="button" id="capture-save-pdf">Save PDF</button>
+        <button class="button" type="button" id="capture-copy">Copy</button>
+        <button class="button" type="button" id="capture-print">Print</button>
+      </div>
+    </header>
+
+    <section class="running" id="capture-running">
+      <div class="progress" id="capture-progress" role="progressbar" aria-label="Screenshot progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" id="capture-progress-bar"></div>
+      </div>
+      <p class="note" id="capture-progress-text">Getting ready…</p>
+    </section>
+
+    <section class="state state-error" id="capture-error" hidden>
+      <h2 class="state-title">The screenshot stopped</h2>
+      <p class="state-detail" id="capture-error-detail" dir="auto"></p>
+      <div class="state-actions">
+        <button class="button small" type="button" id="capture-retry">Try again</button>
+      </div>
+    </section>
+
+    <p class="note" id="capture-notes" hidden></p>
+    <p class="note" id="capture-status" role="status" hidden></p>
+    <main class="shots" id="capture-shots"></main>
+
+    <script src="capture.js" type="module"></script>
+  </body>
+</html>

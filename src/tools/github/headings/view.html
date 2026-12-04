@@ -1,0 +1,84 @@
+<header class="head">
+  <button class="button ghost small back" type="button" data-back>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    All tools
+  </button>
+  <h1 class="title">Collapsible Headings</h1>
+</header>
+<p class="note">Adds an arrow to each heading on GitHub READMEs, Markdown files and wikis, so you can collapse the text under it. The Markdown file itself never changes.</p>
+
+<form class="view-part" id="headings-form" aria-busy="true">
+  <div class="settings">
+    <div class="setting">
+      <span class="setting-label">
+        <label for="headings-enabled">Use on GitHub</label>
+        <span class="info">
+          <button class="info-button" type="button" aria-label="About Use on GitHub" aria-describedby="headings-tip-enabled">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+          </button>
+          <span class="info-tip" role="tooltip" id="headings-tip-enabled">On adds the arrows to every README, Markdown file and wiki page. Off shows those pages exactly as GitHub does.</span>
+        </span>
+      </span>
+      <input class="switch" type="checkbox" role="switch" id="headings-enabled" name="headingsEnabled">
+    </div>
+  </div>
+
+  <fieldset class="settings" id="headings-options">
+    <div class="setting">
+      <span class="setting-label">
+        <span id="headings-icons-label">Heading icons</span>
+        <span class="info">
+          <button class="info-button" type="button" aria-label="About Heading icons" aria-describedby="headings-tip-icons">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+          </button>
+          <span class="info-tip" role="tooltip" id="headings-tip-icons">On hover shows the arrow and the fold icon only while you point at a heading. Always shows them after every heading. A collapsed heading always shows its arrow.</span>
+        </span>
+      </span>
+      <div class="segmented" role="radiogroup" aria-labelledby="headings-icons-label">
+        <label><input type="radio" name="headingIcons" value="hover"><span>On hover</span></label>
+        <label><input type="radio" name="headingIcons" value="always"><span>Always</span></label>
+      </div>
+    </div>
+    <div class="setting">
+      <span class="setting-label">
+        <label for="headings-start-collapsed">Start collapsed</label>
+        <span class="info">
+          <button class="info-button" type="button" aria-label="About Start collapsed" aria-describedby="headings-tip-start-collapsed">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+          </button>
+          <span class="info-tip" role="tooltip" id="headings-tip-start-collapsed">Collapses every section when a page opens, so you see the title and the list of sections first. A link to a heading still opens at that heading. Off opens pages fully expanded.</span>
+        </span>
+      </span>
+      <input class="switch" type="checkbox" role="switch" id="headings-start-collapsed" name="headingsStartCollapsed">
+    </div>
+    <div class="setting">
+      <span class="setting-label">
+        <label for="headings-collapse-all-button">Collapse all button</label>
+        <span class="info">
+          <button class="info-button" type="button" aria-label="About Collapse all button" aria-describedby="headings-tip-collapse-all">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+          </button>
+          <span class="info-tip" role="tooltip" id="headings-tip-collapse-all">Shows the collapse all icon beside GitHub’s edit button. Off hides it, and the keyboard shortcut still works.</span>
+        </span>
+      </span>
+      <input class="switch" type="checkbox" role="switch" id="headings-collapse-all-button" name="headingsCollapseAllButton">
+    </div>
+    <div class="setting">
+      <span class="setting-label">
+        <span id="headings-shortcut-label">Keyboard shortcut</span>
+        <span class="info">
+          <button class="info-button" type="button" aria-label="About Keyboard shortcut" aria-describedby="headings-tip-shortcut">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+          </button>
+          <span class="info-tip up" role="tooltip" id="headings-tip-shortcut">Collapses or expands every heading on the page. Set or change the keys on Chrome’s keyboard shortcuts page.</span>
+        </span>
+      </span>
+      <span class="shortcut">
+        <span class="shortcut-keys" id="headings-shortcut-keys"></span>
+        <button class="button small" type="button" id="headings-shortcut-button" aria-describedby="headings-shortcut-label">Set</button>
+      </span>
+    </div>
+  </fieldset>
+
+  <p class="form-error" id="headings-status" role="alert" hidden></p>
+</form>

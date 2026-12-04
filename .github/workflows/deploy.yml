@@ -1,0 +1,129 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if the manifest version did not change
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+      CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+      CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+      CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+      CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Has the version changed
+        id: version
+        run: |
+          VERSION=$(node -p "require('./src/manifest.json').version")
+          git show HEAD~1:src/manifest.json > /tmp/prev.json 2>/dev/null || echo '{}' > /tmp/prev.json
+          PREV=$(node -p "require('/tmp/prev.json').version || 'none'")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip=dist/mytools-$VERSION.zip" >> "$GITHUB_OUTPUT"
+          if [ "$VERSION" != "$PREV" ] || [ "${{ inputs.force }}" = "true" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Deploying $VERSION (previous $PREV)"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version is still $VERSION, packaging only. Bump src/manifest.json to release."
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Validate and package
+        run: npm run build
+
+      - name: Tag the release
+        if: steps.version.outputs.deploy == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          files: ${{ steps.version.outputs.zip }}
+          generate_release_notes: true
+          overwrite_files: false
+
+      - name: Store credentials missing
+        if: steps.version.outputs.deploy == 'true' && (env.CWS_CLIENT_ID == '' || env.CWS_PUBLISHER_ID == '')
+        run: echo "::warning::CWS_* secrets are not set, skipping the store upload."
+
+      - name: Get a store access token
+        if: steps.version.outputs.deploy == 'true' && env.CWS_CLIENT_ID != '' && env.CWS_PUBLISHER_ID != ''
+        id: token
+        run: |
+          RESPONSE=$(curl -sS -X POST https://oauth2.googleapis.com/token \
+            -d "client_id=$CWS_CLIENT_ID" \
+            -d "client_secret=$CWS_CLIENT_SECRET" \
+            -d "refresh_token=$CWS_REFRESH_TOKEN" \
+            -d "grant_type=refresh_token")
+          TOKEN=$(echo "$RESPONSE" | jq -r '.access_token // empty' 2>/dev/null || true)
+          if [ -z "$TOKEN" ]; then
+            REASON=$(echo "$RESPONSE" | jq -r '"\(.error // "no error code"): \(.error_description // "no description")"' 2>/dev/null || echo "the response was not JSON")
+            echo "::error::Google refused the store credentials, $REASON"
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to the Chrome Web Store
+        if: steps.version.outputs.deploy == 'true' && env.CWS_CLIENT_ID != '' && env.CWS_PUBLISHER_ID != ''
+        run: |
+          API="https://chromewebstore.googleapis.com"
+          ITEM="publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID"
+          AUTH="Authorization: Bearer ${{ steps.token.outputs.token }}"
+          RESPONSE=$(curl -sS --fail-with-body -X POST -H "$AUTH" \
+            -T "${{ steps.version.outputs.zip }}" \
+            "$API/upload/v2/${ITEM}:upload") || { echo "::error::Upload failed: $RESPONSE"; exit 1; }
+          echo "$RESPONSE"
+          STATE=$(echo "$RESPONSE" | jq -r '.uploadState')
+          for _ in $(seq 30); do
+            [ "$STATE" = "IN_PROGRESS" ] || [ "$STATE" = "UPLOAD_IN_PROGRESS" ] || break
+            sleep 10
+            STATUS=$(curl -sS --fail-with-body -H "$AUTH" "$API/v2/${ITEM}:fetchStatus") || { echo "::error::Status check failed: $STATUS"; exit 1; }
+            STATE=$(echo "$STATUS" | jq -r '.lastAsyncUploadState')
+          done
+          if [ "$STATE" != "SUCCEEDED" ]; then
+            echo "::error::Upload ended in state $STATE"
+            exit 1
+          fi
+
+      - name: Submit for review
+        if: steps.version.outputs.deploy == 'true' && env.CWS_CLIENT_ID != '' && env.CWS_PUBLISHER_ID != ''
+        run: |
+          RESPONSE=$(curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer ${{ steps.token.outputs.token }}" \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            "https://chromewebstore.googleapis.com/v2/publishers/$CWS_PUBLISHER_ID/items/${CWS_EXTENSION_ID}:publish") || { echo "::error::Submit failed: $RESPONSE"; exit 1; }
+          echo "$RESPONSE"
+          STATE=$(echo "$RESPONSE" | jq -r '.state')
+          case "$STATE" in
+            PENDING_REVIEW|STAGED|PUBLISHED|PUBLISHED_TO_TESTERS)
+              echo "::notice::${{ steps.version.outputs.version }} submitted, store state $STATE" ;;
+            *)
+              echo "::error::Submit ended in state $STATE"
+              exit 1 ;;
+          esac

@@ -1,0 +1,145 @@
+<link rel="stylesheet" href="/tools/any-site/color-picker/view.css">
+
+<header class="head">
+  <button class="button ghost small back" type="button" data-back>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    All tools
+  </button>
+  <h1 class="title">Color Picker</h1>
+</header>
+
+<div class="actions">
+  <button class="button primary" type="button" id="color-picker-pick">Pick from page</button>
+</div>
+<p class="note" id="color-picker-blocked" hidden>Chrome doesn’t let extensions pick colors from its own pages or the Chrome Web Store. Open a website to pick from it.</p>
+<p class="form-error" id="color-picker-status" role="alert" hidden></p>
+
+<section class="section" aria-labelledby="color-picker-color-title">
+  <h2 class="section-title" id="color-picker-color-title">Color</h2>
+  <div class="color-editor">
+    <div class="color-plane" id="color-picker-plane" tabindex="0" role="slider" aria-label="Saturation and brightness" aria-valuemin="0" aria-valuemax="100">
+      <span class="color-thumb" id="color-picker-thumb"></span>
+    </div>
+    <div class="color-hue-row">
+      <span class="color-swatch" id="color-picker-swatch"></span>
+      <input class="color-hue" type="range" id="color-picker-hue" min="0" max="359" step="1" aria-label="Hue">
+    </div>
+    <div class="color-values">
+      <div class="color-rows">
+        <div class="color-row">
+          <label for="color-picker-hex">HEX</label>
+          <input class="input mono" type="text" id="color-picker-hex" data-kind="hex" spellcheck="false" autocomplete="off" aria-describedby="color-picker-hex-error">
+          <button class="button small" type="button" data-copy="hex">Copy</button>
+        </div>
+        <p class="form-error" id="color-picker-hex-error" hidden></p>
+        <div class="color-row">
+          <label for="color-picker-rgb">RGB</label>
+          <input class="input mono" type="text" id="color-picker-rgb" data-kind="rgb" spellcheck="false" autocomplete="off" aria-describedby="color-picker-rgb-error">
+          <button class="button small" type="button" data-copy="rgb">Copy</button>
+        </div>
+        <p class="form-error" id="color-picker-rgb-error" hidden></p>
+        <div class="color-row">
+          <label for="color-picker-hsl">HSL</label>
+          <input class="input mono" type="text" id="color-picker-hsl" data-kind="hsl" spellcheck="false" autocomplete="off" aria-describedby="color-picker-hsl-error">
+          <button class="button small" type="button" data-copy="hsl">Copy</button>
+        </div>
+        <p class="form-error" id="color-picker-hsl-error" hidden></p>
+      </div>
+    </div>
+  </div>
+  <p class="note success" id="color-picker-copied" role="status" hidden></p>
+</section>
+
+<section class="section" aria-labelledby="color-picker-history-title">
+  <h2 class="section-title" id="color-picker-history-title">History</h2>
+  <div class="swatches" id="color-picker-history"></div>
+  <div class="state" id="color-picker-history-empty" hidden>
+    <p class="state-title">No colors yet</p>
+    <p class="state-text">Every color you pick or copy is kept here. Click one to use it again.</p>
+  </div>
+</section>
+
+<section class="section" id="color-picker-page-section" aria-labelledby="color-picker-page-title">
+  <h2 class="section-title" id="color-picker-page-title">Colors on this page</h2>
+  <div class="loading" id="color-picker-page-loading" aria-hidden="true">
+    <div class="skeleton line"></div>
+    <div class="skeleton line short"></div>
+  </div>
+  <div class="swatches" id="color-picker-page" hidden></div>
+  <p class="note" id="color-picker-page-note" hidden>Point at a color to outline where the page uses it.</p>
+  <div class="state" id="color-picker-page-empty" hidden>
+    <p class="state-title">No colors found</p>
+    <p class="state-text">This page shows no colors MyTools can read from its elements.</p>
+  </div>
+  <div class="state state-error" id="color-picker-page-failed" hidden>
+    <p class="state-title">MyTools could not read this page’s colors</p>
+    <p class="state-detail" id="color-picker-page-error" dir="auto"></p>
+    <div class="state-actions">
+      <button class="button small" type="button" id="color-picker-page-retry">Try again</button>
+    </div>
+  </div>
+</section>
+
+<form class="settings" id="color-picker-settings">
+  <div class="setting">
+    <span class="setting-label">
+      <span id="color-picker-format-label">Copy as</span>
+      <span class="info">
+        <button class="info-button" type="button" aria-label="About Copy as" aria-describedby="color-picker-tip-format">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+        </button>
+        <span class="info-tip up" role="tooltip" id="color-picker-tip-format">The format a picked color is copied in, and the one the eyedropper shows: #c6613f, rgb(198, 97, 63) or hsl(15, 54%, 51%).</span>
+      </span>
+    </span>
+    <div class="segmented" role="radiogroup" aria-labelledby="color-picker-format-label">
+      <label><input type="radio" name="format" value="hex"><span>HEX</span></label>
+      <label><input type="radio" name="format" value="rgb"><span>RGB</span></label>
+      <label><input type="radio" name="format" value="hsl"><span>HSL</span></label>
+    </div>
+  </div>
+  <div class="setting">
+    <span class="setting-label">
+      <label for="color-picker-auto-copy">Copy when picking</label>
+      <span class="info">
+        <button class="info-button" type="button" aria-label="About Copy when picking" aria-describedby="color-picker-tip-auto-copy">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+        </button>
+        <span class="info-tip up" role="tooltip" id="color-picker-tip-auto-copy">On copies each color you pick to the clipboard right away. Off only keeps it in History, where you copy it from here.</span>
+      </span>
+    </span>
+    <input class="switch" type="checkbox" role="switch" id="color-picker-auto-copy" name="autoCopy">
+  </div>
+  <div class="setting">
+    <span class="setting-label">
+      <span id="color-picker-sample-label">Sample size</span>
+      <span class="info">
+        <button class="info-button" type="button" aria-label="About Sample size" aria-describedby="color-picker-tip-sample">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+        </button>
+        <span class="info-tip up" role="tooltip" id="color-picker-tip-sample">How many pixels one click averages: 1 reads the single pixel under the cursor, 5 averages the 5 × 5 square around it. Useful on photos and gradients.</span>
+      </span>
+    </span>
+    <div class="segmented" role="radiogroup" aria-labelledby="color-picker-sample-label">
+      <label><input type="radio" name="sample" value="1"><span>1</span></label>
+      <label><input type="radio" name="sample" value="3"><span>3</span></label>
+      <label><input type="radio" name="sample" value="5"><span>5</span></label>
+      <label><input type="radio" name="sample" value="11"><span>11</span></label>
+      <label><input type="radio" name="sample" value="25"><span>25</span></label>
+    </div>
+  </div>
+  <div class="setting">
+    <span class="setting-label">
+      <span id="color-picker-shortcut-label">Keyboard shortcut</span>
+      <span class="info">
+        <button class="info-button" type="button" aria-label="About Keyboard shortcut" aria-describedby="color-picker-tip-shortcut">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+        </button>
+        <span class="info-tip up" role="tooltip" id="color-picker-tip-shortcut">Starts the eyedropper on the tab you are on, without opening MyTools. Set or change the keys on Chrome’s keyboard shortcuts page.</span>
+      </span>
+    </span>
+    <span class="shortcut">
+      <span class="shortcut-keys" id="color-picker-shortcut-keys"></span>
+      <button class="button small" type="button" id="color-picker-shortcut-button" aria-describedby="color-picker-shortcut-label">Set</button>
+    </span>
+  </div>
+</form>

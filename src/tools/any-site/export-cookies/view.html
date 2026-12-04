@@ -1,0 +1,33 @@
+<header class="head">
+  <button class="button ghost small back" type="button" data-back>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    All tools
+  </button>
+  <h1 class="title">Export Cookies</h1>
+</header>
+
+<section class="state" id="export-cookies-blocked" hidden>
+  <h2 class="state-title">Open a website first</h2>
+  <p class="state-text">Export Cookies works on websites. Open the site you want the cookies of, then click MyTools again.</p>
+</section>
+
+<div class="view-part" id="export-cookies-main" hidden>
+  <p class="note" id="export-cookies-intro"></p>
+
+  <div class="loading" id="export-cookies-loading" aria-hidden="true">
+    <div class="skeleton line short"></div>
+  </div>
+
+  <div class="summary" id="export-cookies-summary" hidden>
+    <p class="count" id="export-cookies-count"></p>
+    <p class="note" id="export-cookies-access" hidden></p>
+  </div>
+
+  <div class="actions">
+    <button class="button primary" type="button" id="export-cookies-download">Download JSON</button>
+  </div>
+
+  <p class="note" id="export-cookies-saved" role="status" hidden></p>
+  <p class="form-error" id="export-cookies-status" role="alert" hidden></p>
+  <p class="note" id="export-cookies-warning"></p>
+</div>

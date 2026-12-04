@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "MyTools",
+  "version": "2.0.0",
+  "description": "Screenshots, a color picker, cookie exports, a GraphQL inspector, a JSON formatter and GitHub tools, in one popup.",
+  "minimum_chrome_version": "130",
+  "permissions": ["storage", "scripting", "activeTab", "cookies"],
+  "optional_host_permissions": ["*://*/*"],
+  "host_permissions": ["https://github.com/*"],
+  "action": {
+    "default_title": "MyTools",
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "devtools_page": "devtools.html",
+  "commands": {
+    "capture-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Take a screenshot of the entire page"
+    },
+    "pick-color": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Pick a color from the page"
+    },
+    "toggle-headings": {
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
+      "description": "Collapse or expand all headings on GitHub"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["tools/any-site/json-formatter/console.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["shared/watch-settings.js", "tools/any-site/json-formatter/settings.js", "tools/any-site/json-formatter/page.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["shared/watch-settings.js", "tools/github/dom.js", "tools/github/settings.js", "tools/github/headings/page.js", "tools/github/file-list/page.js"],
+      "css": ["tools/github/headings/page.css", "tools/github/file-list/page.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["shared/ui.css", "shared/json-view.css", "shared/json-view.js", "shared/find.js", "tools/any-site/json-formatter/viewer.js", "tools/any-site/json-formatter/viewer.css"],
+      "matches": ["http://*/*", "https://*/*", "file:///*"]
+    }
+  ]
+}

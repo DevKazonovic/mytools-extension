@@ -1,0 +1,104 @@
+article.markdown-body > [hidden='until-found'][hidden],
+#wiki-body .markdown-body > [hidden='until-found'][hidden] {
+  display: flow-root !important;
+  block-size: 0 !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  border-block-width: 0 !important;
+}
+
+.mytools-heading-controls {
+  position: relative;
+  display: inline-block;
+  inline-size: 0;
+  block-size: 1em;
+  vertical-align: middle;
+}
+
+.mytools-heading-controls > span {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 4px;
+  display: flex;
+  transform: translateY(-50%);
+}
+
+.mytools-heading-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  color: var(--fgColor-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--borderRadius-medium);
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.mytools-heading-button .octicon-chevron-right {
+  transform: rotate(90deg);
+}
+
+.mytools-heading-button[aria-expanded='false'] .octicon-chevron-right {
+  transform: none;
+}
+
+.mytools-heading-button[aria-expanded='false']:dir(rtl) .octicon-chevron-right {
+  transform: rotate(180deg);
+}
+
+.markdown-heading:hover .mytools-heading-button,
+:is(h1, h2, h3, h4, h5, h6):hover .mytools-heading-button,
+.mytools-heading-controls:focus-within .mytools-heading-button,
+.mytools-heading-button[aria-expanded='false'],
+:root[data-mytools-heading-icons='always'] .mytools-heading-button {
+  visibility: visible;
+}
+
+.mytools-heading-button:hover {
+  color: var(--fgColor-default);
+  background: var(--bgColor-neutral-muted);
+}
+
+.mytools-heading-button:focus-visible {
+  outline: 2px solid var(--focus-outlineColor);
+  outline-offset: -2px;
+}
+
+.mytools-headings-root {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: var(--base-size-4, 4px);
+}
+
+.mytools-headings-root .btn .octicon {
+  margin-inline-end: 0;
+}
+
+.mytools-headings-holder {
+  position: sticky;
+  inset-block-start: 72px;
+  z-index: 3;
+  block-size: 0;
+  margin: 0;
+}
+
+.mytools-headings-holder > .mytools-headings-root {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  margin: 0;
+  visibility: hidden;
+}
+
+:is(article.markdown-body, #wiki-body .markdown-body):hover > .mytools-headings-holder > .mytools-headings-root,
+.mytools-headings-holder > .mytools-headings-root:focus-within {
+  visibility: visible;
+}
+
+:root[data-mytools-collapse-all-button='hidden'] :is(.mytools-headings-root, .mytools-headings-holder) {
+  display: none;
+}
