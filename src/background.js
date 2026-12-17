@@ -4,4 +4,10 @@ importScripts(
   'tools/any-site/color-picker/settings.js',
   'tools/any-site/color-picker/background.js',
   'tools/github/headings/background.js',
+  'tools/any-site/ad-blocker/settings.js',
+  'tools/any-site/ad-blocker/hosts.js',
+  'tools/any-site/ad-blocker/filters.js',
+  'tools/any-site/ad-blocker/youtube.js',
+  'tools/any-site/ad-blocker/background.js',
+  'tools/any-site/video-downloader/background.js',
 )

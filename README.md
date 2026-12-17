@@ -4,11 +4,14 @@ A Chrome extension with tools for the page you are on, one tool for each job. Cl
 
 | Site | Tool | What it does |
 | --- | --- | --- |
+| Any site | Ad Blocker | Blocks ads and trackers on every site with the lists Brave uses, downloaded again every day, and removes YouTube's video ads. |
 | Any site | Screenshot | Captures the entire page, the visible part or an area you drag, and saves it as PNG, JPEG or PDF. |
 | Any site | Color Picker | Picks a color from any page with a magnifier, adjusts it, copies it as HEX, RGB or HSL, and keeps every color you pick. |
 | Any site | Export Cookies | Saves a site's cookies as a JSON file that Puppeteer loads, so a script starts signed in. |
 | Any site | GraphQL Inspector | Adds a GraphQL tab to Chrome's DevTools with each GraphQL operation a page sends: its query, variables, headers, response, tracing and WebSocket messages, with JSON that folds. |
 | Any site | JSON Formatter | Shows any page that is JSON as a tree you can fold, search and copy from, with the raw text one click away. |
+| Any site | Video Downloader | Finds the videos, audio and subtitles a page loads and saves them, joining HLS and DASH streams into one MP4 inside Chrome. It saves YouTube videos as MP4, records live streams, and its Record mode saves what a player loads when the video's address is hidden. |
+| YouTube | Hide Distractions | Hides YouTube's feeds, Shorts, suggested videos, end screens and other distractions, and can turn autoplay off. |
 | GitHub | Collapsible Headings | Collapses the sections of READMEs, Markdown files and wikis. |
 | GitHub | Collapsible File List | Collapses a repository's file list so its README shows right away. |
 
@@ -20,9 +23,28 @@ To run it from this repository:
 2. Click Load unpacked and pick the `src` folder.
 3. Pin MyTools from the puzzle icon, so its button stays in the toolbar.
 
-Chrome ties an unpacked extension to its folder, so moving or renaming the folder makes a new extension with empty lists. After a file changes, click the reload button on the MyTools card in `chrome://extensions`. The GitHub tools restart by themselves in tabs that are already open; reload the tabs of other sites.
+Chrome ties an unpacked extension to its folder, so moving or renaming the folder makes a new extension with empty lists. After a file changes, click the reload button on the MyTools card in `chrome://extensions`. Hide Distractions and the GitHub tools restart by themselves in tabs that are already open; reload the tabs of other sites.
 
 ## Any site
+
+### Ad Blocker
+
+Blocks ads and trackers with the lists Brave uses by default:
+
+| List | Blocks | Source |
+| --- | --- | --- |
+| EasyList | Ads | `easylist.to` |
+| uBlock filters | Ads, plus uBlock's quick fixes and unbreak rules | uBlock's `uAssets` on GitHub, with every file it includes |
+| EasyPrivacy | Trackers | `easylist.to` |
+| uBlock privacy | Trackers | uBlock's `uAssets` on GitHub |
+
+MyTools downloads the lists when it is installed or reloaded and again every day, and **Update now** downloads them at once. It turns them into three things:
+
+- Chrome blocking rules for ad and tracker requests. Chrome lets an extension hold 30,000 of these, so MyTools packs the ad domains of a list into shared rules (about 18,000 rules in all). Filters that need features Chrome's rules do not have, such as redirects or regular expressions, are skipped, and the tool's view says how many.
+- Hiding rules for the empty boxes ads leave behind, both the ones for every site and the ones written for a given site.
+- uBlock's YouTube rules, which strip the ad data out of YouTube's player, its first page load and the Shorts feed. They run only after you turn on **Allow user scripts** on MyTools' details page in `chrome://extensions`, which the tool's view links to. uBlock's newest YouTube tricks, which rewrite YouTube's own scripts, need uBlock's full script engine and are not run.
+
+If a list cannot be downloaded, MyTools keeps using the last copy it saved and says so in the view. **Block ads** turns everything off at once, and **Block on** the current site lets that site and its subdomains show their ads, for a site that refuses to work with an ad blocker. Either switch reloads the current tab once Chrome has the new rules, so the change shows at once.
 
 ### Screenshot
 
@@ -94,6 +116,38 @@ Open any address that returns JSON, like an API endpoint or a `.json` file, and 
 
 Its view has one switch, **Format JSON pages**, which turns it off and on in open tabs at once.
 
+### Video Downloader
+
+Finds the videos, audio and subtitles a page loads and saves them as files. HLS (`.m3u8`) and DASH (`.mpd`) streams come in many small pieces, and it joins them into one MP4 inside Chrome, with no website, server or extra app in between.
+
+- The first time, click **Allow** in its view. It reads the network requests pages make to find their videos, so Chrome asks for access to every site. Record mode works without it.
+- The MyTools icon shows how many videos the open tab has. The view lists them with a row for each quality, with the length and about how big the file will be, and **Audio only**, which saves an M4A. Plain video, audio and subtitle files download as they are.
+- It asks for the pieces with the page's own address, cookies and tokens, so servers that only answer their own player answer MyTools too. Encrypted HLS (AES-128) is decrypted. Pieces download six at a time and retry by themselves.
+- **Downloads** shows each file's progress, size and speed with **Cancel**, and **Show in folder** once Chrome has saved it. Downloads keep going when the popup closes.
+- A live stream gets **Record** instead. It records from now until you press **Stop and save**, skips a missing piece, and keeps the recording if the stream stops answering.
+- **Record mode** is for players that hide their video's address. Press **Start recording**, then play the video from where the file should start: it copies the video data the player loads, at its original quality, and saves an MP4 when the video ends or when you press **Stop and save**. It keeps only the main video and its sound, so an ad that plays first stays out of the file. **Speed** plays the video up to 16 times faster, so a long video records sooner.
+- On a YouTube video, **This YouTube video** lists the qualities YouTube sends as MP4, up to 1080p, and **Audio only**. **Save** reloads the video once so YouTube sends H.264 and AAC, plays it from the start at 16 times speed with the sound off, and saves the file by itself when it ends. A live YouTube stream gets **Record** instead.
+- Video protected with DRM, like Netflix, Disney+, Prime Video or YouTube's paid movies, can't be saved, and the view says so. WebM streams can't be saved yet, and live DASH streams only with Record mode.
+
+Save only videos you have the right to keep.
+
+## YouTube
+
+### Hide Distractions
+
+Hides the parts of YouTube that pull you into watching more, one switch for each. Changes apply right away, also on YouTube tabs that are already open, and in YouTube players embedded on other sites.
+
+| Group | Switches |
+| --- | --- |
+| Hide on YouTube's pages | Home feed, Shorts, Explore and Trending, Subscriptions, More from YouTube, Extra search results, Top bar, Notifications |
+| Hide on the video page | Sidebar, Suggested videos, Mixes, Playlist, Live chat, Comments, Description, Merch, tickets and offers, Fundraisers |
+| Hide in the player | End screen videos, End screen cards, Info cards and watermark |
+| Playback | Turn off autoplay |
+
+Every switch starts off, so YouTube looks as usual until you choose what to hide. **Focus preset** turns on Home feed, Shorts, Suggested videos, End screen videos and End screen cards in one click, and leaves your other choices as they are. **Use on YouTube** turns all of it off at once and keeps your choices. Each switch's info icon says exactly what it hides.
+
+The tool finds each part by the names YouTube gives it in its pages. When YouTube rebuilds a page, a part can show again until the tool is updated.
+
 ## GitHub
 
 ### Collapsible Headings
@@ -123,6 +177,9 @@ Its view turns it on or off.
 Everything stays in Chrome's extension storage, and nothing leaves the browser except the files you save. [store/PRIVACY.md](store/PRIVACY.md) is the privacy policy.
 
 - The tool list keeps your pinned tools, their order and the tools you hid in Chrome's sync storage.
+- Ad Blocker keeps the last copy of each list and what it built from them on this computer, and its switches in Chrome's sync storage. It downloads the lists from `easylist.to` and GitHub, and sends nothing anywhere.
+- Video Downloader keeps the videos it found in each tab, with the request headers it needs to fetch them, and its list of downloads, in Chrome's memory for the session. Closing Chrome clears them, and a tab's list clears when the tab opens another page or closes. It sends a video's requests only to that video's own server, through rules that change only MyTools' own requests and end when Chrome closes, and the files go to Chrome's downloads folder. While it saves a YouTube video, it leaves a mark in that tab's YouTube session so YouTube sends H.264 after the reload, and removes it when the save ends.
+- Hide Distractions keeps its switches in Chrome's sync storage, so they follow your Chrome profile to your other computer.
 - Color Picker keeps every color you pick or copy, and the color you last used, on this computer, and its settings in Chrome's sync storage. It reads a page only when you start the eyedropper or open its view on that page.
 - Export Cookies keeps nothing. It reads a site's cookies only while its view is open on that site, and only for sites you allowed.
 - JSON Formatter keeps only its switch, in Chrome's sync storage. It never stores the pages it formats.
@@ -158,6 +215,7 @@ A tool's folder holds:
 - `icon.svg`: its icon in the tool list, a 24 by 24 Lucide icon drawn in `currentColor`.
 - `page.js` and `page.css`: what it runs on its site's pages.
 - `background.js`: its part of the background, when it has one.
+- `offscreen.html` and `offscreen.js`: a hidden page for long work that must outlive the popup, when it has one. The Video Downloader joins streams there.
 - `devtools.js` and `panel.html`, `panel.js`, `panel.css`: its DevTools part and its tab in DevTools, when it has one.
 
 A page script that loads modules into the page, as the JSON Formatter does with its viewer, lists those files and the shared files they import in `web_accessible_resources` in `manifest.json`.
@@ -191,4 +249,4 @@ Every push runs CI, which runs `npm run build`. A push to `main` that changes `v
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE), except one file. `src/tools/any-site/ad-blocker/youtube.js`, which removes YouTube's video ads, is adapted from [uBlock Origin](https://github.com/gorhill/uBlock) and is under the GNU General Public License, version 3 or later, as [its notice](src/tools/any-site/ad-blocker/NOTICE.txt) says. The packaged extension includes that file, so the package as a whole is shared under that license too.

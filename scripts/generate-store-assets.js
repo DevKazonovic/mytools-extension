@@ -17,10 +17,10 @@ const dataUri = (buffer) => `data:image/png;base64,${Buffer.from(buffer).toStrin
 
 const COPY = {
   tagline: 'Tools for the page you are on',
-  overview: ['Tools for the page you are on', 'Screenshots, colors, cookies, JSON, GraphQL and GitHub, in one popup.'],
+  overview: ['Tools for the page you are on', 'Block ads, save videos, take screenshots, pick colors and more, in one popup.'],
+  adBlocker: ['Block ads on every site', 'The lists update by themselves every day.'],
   screenshot: ['Screenshot the whole page', 'Save it as PNG, JPEG or PDF, or copy it.'],
   colors: ['Pick any color on a page', 'Adjust it, then copy it as HEX, RGB or HSL.'],
-  json: ['Read JSON as a tree', 'Fold, search and copy any JSON page.'],
   graphql: ['See every GraphQL request', 'Each operation with its query, variables and response, in DevTools.'],
 }
 
@@ -78,25 +78,6 @@ const SITE = `<!doctype html>
   <div class="card"><div class="image" style="background: radial-gradient(ellipse 22% 40% at 50% 55%, #2e6b50 0 96%, #dfe9dc 100%)"></div><strong>Fern, 12 cm pot</strong><span>€16</span></div>
 </section>
 </html>`
-
-const ORDER = {
-  id: 1042,
-  status: 'shipped',
-  placedAt: '2026-11-28T09:14:00Z',
-  customer: {
-    name: 'Sam Rivera',
-    email: 'sam@example.com',
-    address: { street: '14 Orchard Lane', city: 'Bristol', country: 'GB' },
-  },
-  items: [
-    { sku: 'POT-TC-S', name: 'Terracotta pot, small', quantity: 2, price: 24 },
-    { sku: 'MUG-SAGE', name: 'Sage mug', quantity: 1, price: 18 },
-    { sku: 'FERN-12', name: 'Fern, 12 cm pot', quantity: 1, price: 16 },
-  ],
-  shipping: { carrier: 'Parcel Post', tracking: 'https://example.com/track/PP4821907', cost: 6.5 },
-  total: 88.5,
-  currency: 'EUR',
-}
 
 const HISTORY = ['#c8553d', '#1f4d3a', '#e0a526', '#2e6b50', '#6aa5c9', '#a8432f', '#9bb59a', '#1d2a2f']
 
@@ -195,8 +176,6 @@ const browser = (address, inner) =>
 const withPopup = (copy, shots, popup) =>
   page(1280, 800, 'cream', `${heading(copy)}${browser(SITE_HOST, `<img class="shot" src="${shots.site}" />`)}<div class="popup lift"><img src="${popup}" /></div>`)
 
-const jsonPage = (shots) => page(1280, 800, 'cream', `${heading(COPY.json)}${browser(`${SITE_HOST}/api/orders/1042`, `<img class="shot" src="${shots.json}" />`)}`)
-
 const graphqlPage = (shots) =>
   page(
     1280,
@@ -253,11 +232,6 @@ const storeIcon = () =>
 function serve() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
-      if (req.url === '/api/orders/1042') {
-        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' })
-        res.end(JSON.stringify(ORDER))
-        return
-      }
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
       res.end(SITE)
     })
@@ -278,10 +252,11 @@ async function popup(capture, base, tool, wait = 900) {
   const view = await capture.newPage()
   await view.setViewport({ width: 360, height: 600, deviceScaleFactor: 2 })
   await view.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
-  await view.evaluateOnNewDocument(() => {
+  await view.evaluateOnNewDocument((url) => {
     const query = chrome.tabs.query.bind(chrome.tabs)
-    chrome.tabs.query = (info, ...rest) => (info?.active && info?.currentWindow ? query({ url: 'http://127.0.0.1/*' }) : query(info, ...rest))
-  })
+    const site = async () => (await query({ url: 'http://127.0.0.1/*' })).map((tab) => ({ ...tab, url }))
+    chrome.tabs.query = (info, ...rest) => (info?.active && info?.currentWindow ? site() : query(info, ...rest))
+  }, `https://${SITE_HOST}/`)
   await view.goto(`${base}/popup/index.html`, { waitUntil: 'load' })
   await sleep(500)
   if (tool) {
@@ -388,19 +363,13 @@ async function captureAll() {
         }),
       HISTORY
     )
+    await seed.waitForFunction(async () => (await chrome.storage.local.get('ad-blocker:status'))['ad-blocker:status']?.updatedAt, { timeout: 120000, polling: 1000 })
     await seed.close()
 
     shots.home = await popup(capture, base, null)
+    shots.adBlocker = await popup(capture, base, 'ad-blocker')
     shots.screenshot = await popup(capture, base, 'screenshot')
     shots.colors = await popup(capture, base, 'color-picker', 1600)
-
-    const json = await capture.newPage()
-    await json.setViewport({ width: 1280, height: 720, deviceScaleFactor: 2 })
-    await json.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
-    await json.goto(`${origin}/api/orders/1042`, { waitUntil: 'load' })
-    await sleep(1200)
-    shots.json = await json.screenshot()
-    await json.close()
 
     shots.panel = await graphqlPanel(capture, base)
     return Object.fromEntries(Object.entries(shots).map(([name, buffer]) => [name, dataUri(buffer)]))
@@ -430,9 +399,9 @@ const shots = await captureAll()
 const compose = await puppeteer.launch({ headless: true })
 try {
   await shoot(compose, withPopup(COPY.overview, shots, shots.home), 1280, 800, 'screenshot-1-overview.png')
-  await shoot(compose, withPopup(COPY.screenshot, shots, shots.screenshot), 1280, 800, 'screenshot-2-screenshot.png')
-  await shoot(compose, withPopup(COPY.colors, shots, shots.colors), 1280, 800, 'screenshot-3-color-picker.png')
-  await shoot(compose, jsonPage(shots), 1280, 800, 'screenshot-4-json-formatter.png')
+  await shoot(compose, withPopup(COPY.adBlocker, shots, shots.adBlocker), 1280, 800, 'screenshot-2-ad-blocker.png')
+  await shoot(compose, withPopup(COPY.screenshot, shots, shots.screenshot), 1280, 800, 'screenshot-3-screenshot.png')
+  await shoot(compose, withPopup(COPY.colors, shots, shots.colors), 1280, 800, 'screenshot-4-color-picker.png')
   await shoot(compose, graphqlPage(shots), 1280, 800, 'screenshot-5-graphql-inspector.png')
   await shoot(compose, tileSmall(), 440, 280, 'promo-small-440x280.png')
   await shoot(compose, tileMarquee(shots), 1400, 560, 'promo-marquee-1400x560.png')

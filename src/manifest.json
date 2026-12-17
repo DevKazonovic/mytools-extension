@@ -1,12 +1,20 @@
 {
   "manifest_version": 3,
   "name": "MyTools",
-  "version": "2.0.0",
-  "description": "Screenshots, a color picker, cookie exports, a GraphQL inspector, a JSON formatter and GitHub tools, in one popup.",
+  "version": "2.1.0",
+  "description": "Ad blocker, video downloader, screenshots, color picker, cookie export, JSON, GraphQL, YouTube and GitHub tools, in one popup.",
   "minimum_chrome_version": "130",
-  "permissions": ["storage", "scripting", "activeTab", "cookies"],
+  "permissions": ["storage", "unlimitedStorage", "scripting", "activeTab", "cookies", "declarativeNetRequest", "alarms", "userScripts", "webRequest", "downloads", "offscreen"],
   "optional_host_permissions": ["*://*/*"],
-  "host_permissions": ["https://github.com/*"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://easylist.to/*",
+    "https://raw.githubusercontent.com/*",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://music.youtube.com/*",
+    "https://www.youtube-nocookie.com/*"
+  ],
   "action": {
     "default_title": "MyTools",
     "default_popup": "popup/index.html",
@@ -47,6 +55,19 @@
   },
   "content_scripts": [
     {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["tools/any-site/ad-blocker/hosts.js", "tools/any-site/ad-blocker/settings.js", "tools/any-site/ad-blocker/page.js", "tools/any-site/video-downloader/bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["tools/any-site/video-downloader/hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
       "matches": ["http://*/*", "https://*/*", "file:///*"],
       "js": ["tools/any-site/json-formatter/console.js"],
       "run_at": "document_start",
@@ -56,6 +77,13 @@
       "matches": ["http://*/*", "https://*/*", "file:///*"],
       "js": ["shared/watch-settings.js", "tools/any-site/json-formatter/settings.js", "tools/any-site/json-formatter/page.js"],
       "run_at": "document_end"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://www.youtube-nocookie.com/*"],
+      "js": ["shared/watch-settings.js", "tools/youtube/settings.js", "tools/youtube/hide-distractions/page.js"],
+      "css": ["tools/youtube/hide-distractions/page.css"],
+      "run_at": "document_start",
+      "all_frames": true
     },
     {
       "matches": ["https://github.com/*"],

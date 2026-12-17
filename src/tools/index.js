@@ -1,5 +1,13 @@
 export const tools = [
   {
+    id: 'ad-blocker',
+    site: 'Any site',
+    folder: 'any-site/ad-blocker',
+    scripts: ['any-site/ad-blocker/settings.js'],
+    name: 'Ad Blocker',
+    note: 'Block ads and trackers on every site.',
+  },
+  {
     id: 'screenshot',
     site: 'Any site',
     folder: 'any-site/screenshot',
@@ -35,6 +43,21 @@ export const tools = [
     scripts: ['any-site/json-formatter/settings.js'],
     name: 'JSON Formatter',
     note: 'Show JSON pages as a tree you can fold and search.',
+  },
+  {
+    id: 'video-downloader',
+    site: 'Any site',
+    folder: 'any-site/video-downloader',
+    name: 'Video Downloader',
+    note: 'Save a page’s videos and streams as MP4 files.',
+  },
+  {
+    id: 'hide-distractions',
+    site: 'YouTube',
+    folder: 'youtube/hide-distractions',
+    scripts: ['youtube/settings.js'],
+    name: 'Hide Distractions',
+    note: 'Hide YouTube’s feeds, Shorts and suggestions.',
   },
   {
     id: 'headings',

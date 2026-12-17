@@ -80,7 +80,7 @@ for (const file of new Set(referenced)) if (!exists(file)) fail(`${file} is refe
 const maps = files.filter((file) => file.endsWith('.map'))
 if (maps.length) fail(`remove before packaging: ${maps.join(', ')}`)
 
-const risky = ['tabs', 'webRequest', 'declarativeNetRequestFeedback', 'debugger', '<all_urls>', '*://*/*']
+const risky = ['tabs', 'declarativeNetRequestFeedback', 'debugger', '<all_urls>', '*://*/*']
 for (const permission of [...(manifest.permissions || []), ...(manifest.host_permissions || [])]) {
   if (risky.includes(permission)) fail(`permission "${permission}" will slow store review, drop it if unused`)
 }

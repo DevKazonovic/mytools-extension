@@ -1,8 +1,8 @@
 {
   "name": "mytools-extension",
   "private": true,
-  "description": "A Chrome extension with tools for the page you are on: screenshots, a color picker, cookie exports, a GraphQL inspector, a JSON formatter and GitHub tools.",
-  "license": "MIT",
+  "description": "A Chrome extension with tools for the page you are on: an ad blocker, a video downloader, screenshots, a color picker, cookie exports, a GraphQL inspector, a JSON formatter, and YouTube and GitHub tools.",
+  "license": "MIT AND GPL-3.0-or-later",
   "author": "DevKazonovic",
   "type": "module",
   "repository": {

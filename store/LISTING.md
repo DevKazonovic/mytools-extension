@@ -44,8 +44,11 @@ submits the item for review, and the saved draft goes with it.
 Three boxes are ticked. Google's user data FAQ counts reading data off a page as handling it, even
 when it never leaves the device.
 
-- **Website content**: the Screenshot, Color Picker, JSON Formatter and GitHub tools read the page.
-- **Authentication information**: Export Cookies reads a site's cookies, which hold its sign-in.
-- **User activity**: the GraphQL Inspector reads the page's network requests while DevTools is open.
+- **Website content**: the Screenshot, Color Picker, JSON Formatter and GitHub tools read the page, and
+  the Video Downloader saves its videos.
+- **Authentication information**: Export Cookies reads a site's cookies, which hold its sign-in, and the
+  Video Downloader asks a video's server for it with the headers the page used.
+- **User activity**: the GraphQL Inspector reads the page's network requests while DevTools is open, and
+  the Video Downloader reads them to find videos.
 
-Nothing it reads is kept or sent anywhere, so no other category applies.
+Nothing it reads is sent to the developer or to a third party, so no other category applies.
