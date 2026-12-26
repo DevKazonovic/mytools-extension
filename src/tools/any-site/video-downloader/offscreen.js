@@ -342,7 +342,7 @@ class Rendition {
     } else if (this.mode === 'packed') {
       const frames = packedAudio(bytes, this.state)
       if (frames.length) (this.audio ??= new TsAudio(this.state.audioConfig)).add(frames, 0, time)
-    } else throw new Error('This stream uses a format MyTools can’t read yet. Use Record mode instead.')
+    } else throw new Error('This stream uses a format MySpace can’t read yet. Use Record mode instead.')
   }
 
   parts() {
@@ -405,7 +405,7 @@ async function representationParts(representation, counted, context) {
       if (init.tracks.some((track) => track.protected)) throw new ProtectedError()
       for (const track of init.tracks) if (track.kind !== 'other' && !tracks.has(track.id)) tracks.set(track.id, new FragmentTrack(track))
       const samples = parseFragments(bytes, init, times)
-      if (representation.single && !samples.size) throw new Error('This stream is one plain MP4 file MyTools can’t split. Use Record mode instead.')
+      if (representation.single && !samples.size) throw new Error('This stream is one plain MP4 file MySpace can’t split. Use Record mode instead.')
       for (const [id, list] of samples) tracks.get(id)?.add(list, clock)
       clock += segment.duration
       progress.step(counted ? segment.duration : 0)
@@ -422,8 +422,8 @@ async function runDash(job, context) {
   const video = job.audioOnly ? null : (byQuality.find((each) => each.id === job.choice) ?? byQuality[0] ?? null)
   const audio = [...manifest.audio].sort((a, b) => b.bandwidth - a.bandwidth)[0] ?? null
   const chosen = [video, audio].filter(Boolean)
-  if (!chosen.length) throw new Error('This stream has no video or audio MyTools can save.')
-  if (chosen.some((representation) => representation.mime.includes('webm'))) throw new Error('This stream is WebM, which MyTools can’t save yet.')
+  if (!chosen.length) throw new Error('This stream has no video or audio MySpace can save.')
+  if (chosen.some((representation) => representation.mime.includes('webm'))) throw new Error('This stream is WebM, which MySpace can’t save yet.')
   context.progress.state.total = chosen.reduce((sum, representation) => sum + representation.segments.length, 0)
   const parts = await Promise.all(chosen.map((representation) => representationParts(representation, representation === (video ?? audio), context)))
   return { blob: assemble(parts.flat()), extension: video ? 'mp4' : 'm4a' }
@@ -567,7 +567,7 @@ async function finishRecording(jobId) {
     if (!parts.length) {
       if (recording.protected) throw new ProtectedError()
       if ([...recording.sources.values()].some((source) => source.unsupported)) throw new Error('This player sends WebM video, which Record mode can’t save yet.')
-      throw new Error('MyTools caught no video data. Start recording, play the video, then press Stop and save.')
+      throw new Error('MySpace caught no video data. Start recording, play the video, then press Stop and save.')
     }
     recording.progress.send(true)
     save(jobId, assemble(parts), parts.some((part) => part.track.kind === 'video') ? 'mp4' : 'm4a', '')
@@ -607,7 +607,7 @@ async function analyze(item) {
     live: manifest.live,
     protected: manifest.protected,
     audio: manifest.audio.length > 0,
-    unsupported: webm ? 'This stream is WebM, which MyTools can’t save yet.' : manifest.live ? 'Live DASH streams can only be saved with Record mode.' : '',
+    unsupported: webm ? 'This stream is WebM, which MySpace can’t save yet.' : manifest.live ? 'Live DASH streams can only be saved with Record mode.' : '',
   }
 }
 
@@ -639,7 +639,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       break
     case 'video-downloader:chunk': {
       const recording = recordings.get(message.jobId)
-      if (recording) recording.queue = recording.queue.then(() => takeChunk(recording, message)).catch((error) => console.warn('MyTools could not read a piece of the recording.', error))
+      if (recording) recording.queue = recording.queue.then(() => takeChunk(recording, message)).catch((error) => console.warn('MySpace could not read a piece of the recording.', error))
       break
     }
     case 'video-downloader:release':

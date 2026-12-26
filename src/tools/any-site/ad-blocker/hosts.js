@@ -1,4 +1,4 @@
-var mytoolsAdBlockerHosts = (() => {
+var myspaceAdBlockerHosts = (() => {
   const BUCKETS = 64
 
   function bucketOf(host) {

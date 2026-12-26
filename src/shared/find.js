@@ -28,9 +28,9 @@ export function rangesIn(root, needle, limit) {
 }
 
 export function paint(ranges, index) {
-  CSS.highlights.delete('mytools-find')
-  CSS.highlights.delete('mytools-find-current')
+  CSS.highlights.delete('myspace-find')
+  CSS.highlights.delete('myspace-find-current')
   if (!ranges.length) return
-  CSS.highlights.set('mytools-find', new Highlight(...ranges))
-  CSS.highlights.set('mytools-find-current', new Highlight(ranges[index]))
+  CSS.highlights.set('myspace-find', new Highlight(...ranges))
+  CSS.highlights.set('myspace-find-current', new Highlight(ranges[index]))
 }

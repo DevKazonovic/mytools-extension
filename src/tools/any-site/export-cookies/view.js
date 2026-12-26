@@ -51,7 +51,7 @@ async function render() {
   try {
     granted = await chrome.permissions.contains({ origins: [site.pattern] })
     $('access').hidden = granted
-    $('access').textContent = `The first time, Chrome asks you to let MyTools read the cookies of ${site.name}.`
+    $('access').textContent = `The first time, Chrome asks you to let MySpace read the cookies of ${site.name}.`
     if (granted) {
       const cookies = await cookiesOf()
       $('count').textContent = cookies.length ? `${count(cookies.length)} for ${site.name}` : `No cookies for ${site.name} yet.`
@@ -64,7 +64,7 @@ async function render() {
     }
     $('summary').hidden = false
   } catch (error) {
-    report(`MyTools could not read the cookies: ${error.message}`)
+    report(`MySpace could not read the cookies: ${error.message}`)
   } finally {
     $('loading').hidden = true
   }
@@ -91,9 +91,9 @@ function download() {
   asking
     .then((allowed) => {
       if (allowed) return save()
-      report(`MyTools needs your OK to read the cookies of ${site.name}. Click again and choose Allow.`)
+      report(`MySpace needs your OK to read the cookies of ${site.name}. Click again and choose Allow.`)
     })
-    .catch((error) => report(`MyTools could not export the cookies: ${error.message}`))
+    .catch((error) => report(`MySpace could not export the cookies: ${error.message}`))
 }
 
 export async function open(tab) {

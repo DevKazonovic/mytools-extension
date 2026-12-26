@@ -1,4 +1,4 @@
-var mytoolsFilters = (() => {
+var myspaceFilters = (() => {
   const ENVIRONMENT = new Set(['env_chromium', 'env_mv3', 'ext_ublock', 'ext_ubol', 'cap_user_stylesheet'])
   const FIRST_RULE_ID = 1000
   const MAX_RULES = 30000

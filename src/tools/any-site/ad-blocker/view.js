@@ -54,7 +54,7 @@ function renderStatus(status) {
   $('failed-detail').textContent = status?.error ?? ''
   const parts = []
   if (status?.updatedAt) parts.push(`${number.format(status.rules)} blocking rules and ${number.format(status.hiding)} hiding rules, updated ${ago(status.updatedAt)}.`)
-  if (status?.skipped) parts.push(`${number.format(status.skipped)} filters use features Chrome’s blocking rules do not have, so MyTools skips them.`)
+  if (status?.skipped) parts.push(`${number.format(status.skipped)} filters use features Chrome’s blocking rules do not have, so MySpace skips them.`)
   $('summary').textContent = parts.join(' ')
   $('summary').hidden = !parts.length
   const template = $('list-row').content.firstElementChild
@@ -70,7 +70,7 @@ function renderStatus(status) {
   $('lists').hidden = !status?.lists
   const youtubeKnown = status?.youtubeReady !== undefined
   $('youtube-on').hidden = !(youtubeKnown && status.youtubeReady)
-  $('youtube-on').textContent = status?.youtubeRules ? `On. ${number.format(status.youtubeRules)} of uBlock’s YouTube rules remove the ad data from YouTube’s player. ${number.format(status.youtubeSkipped ?? 0)} newer ones use tricks MyTools does not run yet.` : 'On.'
+  $('youtube-on').textContent = status?.youtubeRules ? `On. ${number.format(status.youtubeRules)} of uBlock’s YouTube rules remove the ad data from YouTube’s player. ${number.format(status.youtubeSkipped ?? 0)} newer ones use tricks MySpace does not run yet.` : 'On.'
   $('youtube-off').hidden = !(youtubeKnown && !status.youtubeReady)
 }
 
@@ -83,23 +83,23 @@ async function saveSettings(next) {
   } catch (error) {
     settings = previous
     renderSwitches()
-    switchError(`MyTools could not save this setting: ${error.message}`)
+    switchError(`MySpace could not save this setting: ${error.message}`)
     return
   }
   switchError('')
   const answer = await chrome.runtime.sendMessage({ type: 'ad-blocker:apply' }).catch((error) => ({ ok: false, message: error.message }))
   if (!answer?.ok) {
-    switchError(`MyTools saved this setting but could not apply it: ${answer?.message ?? 'it did not answer.'}`)
+    switchError(`MySpace saved this setting but could not apply it: ${answer?.message ?? 'it did not answer.'}`)
     return
   }
-  if (site) chrome.tabs.reload(tabId).catch((error) => switchError(`MyTools could not reload this tab: ${error.message}`))
+  if (site) chrome.tabs.reload(tabId).catch((error) => switchError(`MySpace could not reload this tab: ${error.message}`))
 }
 
 async function requestUpdate() {
   $('update').disabled = true
   $('update').textContent = 'Updating…'
   const answer = await chrome.runtime.sendMessage({ type: 'ad-blocker:update' }).catch((error) => ({ ok: false, message: error.message }))
-  if (!answer?.ok) renderStatus({ ...(await chrome.storage.local.get(STATUS))[STATUS], running: false, error: answer?.message ?? 'MyTools did not answer.' })
+  if (!answer?.ok) renderStatus({ ...(await chrome.storage.local.get(STATUS))[STATUS], running: false, error: answer?.message ?? 'MySpace did not answer.' })
 }
 
 function wire() {
@@ -114,7 +114,7 @@ function wire() {
   $('update').addEventListener('click', requestUpdate)
   $('retry').addEventListener('click', requestUpdate)
   $('youtube-open').addEventListener('click', () => {
-    chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` }).catch((error) => switchError(`MyTools could not open its details page: ${error.message}`))
+    chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` }).catch((error) => switchError(`MySpace could not open its details page: ${error.message}`))
   })
   $('youtube-check').addEventListener('click', async () => {
     $('youtube-check').disabled = true
@@ -137,6 +137,6 @@ export async function open(tab) {
     renderSwitches()
     renderStatus(local[STATUS])
   } catch (error) {
-    switchError(`MyTools could not load the ad blocker: ${error.message}`)
+    switchError(`MySpace could not load the ad blocker: ${error.message}`)
   }
 }

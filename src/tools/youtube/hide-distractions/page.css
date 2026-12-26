@@ -1,129 +1,129 @@
-html[data-mytools-hide~="homeFeed"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+html[data-myspace-hide~="homeFeed"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
   display: none !important;
 }
 
-html[data-mytools-hide~="shorts"] ytd-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]),
-html[data-mytools-hide~="shorts"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]),
-html[data-mytools-hide~="shorts"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
-html[data-mytools-hide~="shorts"] ytd-reel-shelf-renderer,
-html[data-mytools-hide~="shorts"] ytd-rich-shelf-renderer[is-shorts],
-html[data-mytools-hide~="shorts"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
-html[data-mytools-hide~="shorts"] grid-shelf-view-model:has(a[href^="/shorts/"]),
-html[data-mytools-hide~="shorts"] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
-html[data-mytools-hide~="shorts"] ytd-video-renderer:has(a[href^="/shorts/"]),
-html[data-mytools-hide~="shorts"] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
-html[data-mytools-hide~="shorts"] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
-html[data-mytools-hide~="shorts"] yt-lockup-view-model:has(a[href^="/shorts/"]),
-html[data-mytools-hide~="shorts"] ytm-shorts-lockup-view-model,
-html[data-mytools-hide~="shorts"] ytm-shorts-lockup-view-model-v2 {
+html[data-myspace-hide~="shorts"] ytd-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]),
+html[data-myspace-hide~="shorts"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]),
+html[data-myspace-hide~="shorts"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-myspace-hide~="shorts"] ytd-reel-shelf-renderer,
+html[data-myspace-hide~="shorts"] ytd-rich-shelf-renderer[is-shorts],
+html[data-myspace-hide~="shorts"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-myspace-hide~="shorts"] grid-shelf-view-model:has(a[href^="/shorts/"]),
+html[data-myspace-hide~="shorts"] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-myspace-hide~="shorts"] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-myspace-hide~="shorts"] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[data-myspace-hide~="shorts"] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[data-myspace-hide~="shorts"] yt-lockup-view-model:has(a[href^="/shorts/"]),
+html[data-myspace-hide~="shorts"] ytm-shorts-lockup-view-model,
+html[data-myspace-hide~="shorts"] ytm-shorts-lockup-view-model-v2 {
   display: none !important;
 }
 
-html[data-mytools-hide~="explore"] ytd-guide-entry-renderer:has(a[href="/feed/trending"], a[href="/feed/explore"]),
-html[data-mytools-hide~="explore"] ytd-mini-guide-entry-renderer:has(a[href="/feed/trending"], a[href="/feed/explore"]),
-html[data-mytools-hide~="explore"] ytd-guide-section-renderer:has(a[href="/feed/trending"], a[href="/feed/explore"], a[href="/feed/storefront"], a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]):not(:has(a[href="/"])) {
+html[data-myspace-hide~="explore"] ytd-guide-entry-renderer:has(a[href="/feed/trending"], a[href="/feed/explore"]),
+html[data-myspace-hide~="explore"] ytd-mini-guide-entry-renderer:has(a[href="/feed/trending"], a[href="/feed/explore"]),
+html[data-myspace-hide~="explore"] ytd-guide-section-renderer:has(a[href="/feed/trending"], a[href="/feed/explore"], a[href="/feed/storefront"], a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]):not(:has(a[href="/"])) {
   display: none !important;
 }
 
-html[data-mytools-hide~="subscriptions"] ytd-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
-html[data-mytools-hide~="subscriptions"] ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
-html[data-mytools-hide~="subscriptions"] ytd-guide-section-renderer:has(a[href="/feed/subscriptions"], a[href="/feed/channels"]):not(:has(a[href="/"])) {
+html[data-myspace-hide~="subscriptions"] ytd-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+html[data-myspace-hide~="subscriptions"] ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+html[data-myspace-hide~="subscriptions"] ytd-guide-section-renderer:has(a[href="/feed/subscriptions"], a[href="/feed/channels"]):not(:has(a[href="/"])) {
   display: none !important;
 }
 
-html[data-mytools-hide~="moreFromYouTube"] ytd-guide-section-renderer:has(a[href="/premium"], a[href^="https://music.youtube.com"], a[href^="https://www.youtubekids.com"]) {
+html[data-myspace-hide~="moreFromYouTube"] ytd-guide-section-renderer:has(a[href="/premium"], a[href^="https://music.youtube.com"], a[href^="https://www.youtubekids.com"]) {
   display: none !important;
 }
 
-html[data-mytools-hide~="searchExtras"] ytd-search ytd-shelf-renderer,
-html[data-mytools-hide~="searchExtras"] ytd-search ytd-horizontal-card-list-renderer {
+html[data-myspace-hide~="searchExtras"] ytd-search ytd-shelf-renderer,
+html[data-myspace-hide~="searchExtras"] ytd-search ytd-horizontal-card-list-renderer {
   display: none !important;
 }
 
-html[data-mytools-hide~="topBar"] #masthead-container {
+html[data-myspace-hide~="topBar"] #masthead-container {
   display: none !important;
 }
 
-html[data-mytools-hide~="topBar"] ytd-app {
+html[data-myspace-hide~="topBar"] ytd-app {
   --ytd-masthead-height: 0px;
 }
 
-html[data-mytools-hide~="topBar"] ytd-page-manager#page-manager {
+html[data-myspace-hide~="topBar"] ytd-page-manager#page-manager {
   margin-top: 0 !important;
 }
 
-html[data-mytools-hide~="notifications"] ytd-notification-topbar-button-renderer {
+html[data-myspace-hide~="notifications"] ytd-notification-topbar-button-renderer {
   display: none !important;
 }
 
-html[data-mytools-hide~="sidebar"] ytd-watch-flexy #secondary {
+html[data-myspace-hide~="sidebar"] ytd-watch-flexy #secondary {
   display: none !important;
 }
 
-html[data-mytools-hide~="sidebar"] ytd-watch-flexy #columns {
+html[data-myspace-hide~="sidebar"] ytd-watch-flexy #columns {
   justify-content: center;
 }
 
-html[data-mytools-hide~="recommended"] ytd-watch-flexy #related {
+html[data-myspace-hide~="recommended"] ytd-watch-flexy #related {
   display: none !important;
 }
 
-html[data-mytools-hide~="mixes"] ytd-radio-renderer,
-html[data-mytools-hide~="mixes"] ytd-compact-radio-renderer,
-html[data-mytools-hide~="mixes"] ytd-rich-item-renderer:has(a[href*="start_radio=1"]),
-html[data-mytools-hide~="mixes"] ytd-compact-video-renderer:has(a[href*="start_radio=1"]),
-html[data-mytools-hide~="mixes"] yt-lockup-view-model:has(a[href*="start_radio=1"]) {
+html[data-myspace-hide~="mixes"] ytd-radio-renderer,
+html[data-myspace-hide~="mixes"] ytd-compact-radio-renderer,
+html[data-myspace-hide~="mixes"] ytd-rich-item-renderer:has(a[href*="start_radio=1"]),
+html[data-myspace-hide~="mixes"] ytd-compact-video-renderer:has(a[href*="start_radio=1"]),
+html[data-myspace-hide~="mixes"] yt-lockup-view-model:has(a[href*="start_radio=1"]) {
   display: none !important;
 }
 
-html[data-mytools-hide~="playlist"] ytd-watch-flexy ytd-playlist-panel-renderer,
-html[data-mytools-hide~="playlist"] ytd-watch-flexy #playlist {
+html[data-myspace-hide~="playlist"] ytd-watch-flexy ytd-playlist-panel-renderer,
+html[data-myspace-hide~="playlist"] ytd-watch-flexy #playlist {
   display: none !important;
 }
 
-html[data-mytools-hide~="liveChat"] ytd-watch-flexy #chat,
-html[data-mytools-hide~="liveChat"] ytd-watch-flexy #chat-container,
-html[data-mytools-hide~="liveChat"] ytd-live-chat-frame {
+html[data-myspace-hide~="liveChat"] ytd-watch-flexy #chat,
+html[data-myspace-hide~="liveChat"] ytd-watch-flexy #chat-container,
+html[data-myspace-hide~="liveChat"] ytd-live-chat-frame {
   display: none !important;
 }
 
-html[data-mytools-hide~="comments"] ytd-watch-flexy #comments,
-html[data-mytools-hide~="comments"] #comment-teaser,
-html[data-mytools-hide~="comments"] ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] {
+html[data-myspace-hide~="comments"] ytd-watch-flexy #comments,
+html[data-myspace-hide~="comments"] #comment-teaser,
+html[data-myspace-hide~="comments"] ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] {
   display: none !important;
 }
 
-html[data-mytools-hide~="description"] ytd-watch-metadata #description,
-html[data-mytools-hide~="description"] ytd-watch-metadata #description-inline-expander {
+html[data-myspace-hide~="description"] ytd-watch-metadata #description,
+html[data-myspace-hide~="description"] ytd-watch-metadata #description-inline-expander {
   display: none !important;
 }
 
-html[data-mytools-hide~="merch"] ytd-merch-shelf-renderer,
-html[data-mytools-hide~="merch"] ytd-ticket-shelf-renderer,
-html[data-mytools-hide~="merch"] ytd-offer-module-renderer,
-html[data-mytools-hide~="merch"] ytd-watch-flexy #ticket-shelf,
-html[data-mytools-hide~="merch"] ytd-watch-flexy #offer-module {
+html[data-myspace-hide~="merch"] ytd-merch-shelf-renderer,
+html[data-myspace-hide~="merch"] ytd-ticket-shelf-renderer,
+html[data-myspace-hide~="merch"] ytd-offer-module-renderer,
+html[data-myspace-hide~="merch"] ytd-watch-flexy #ticket-shelf,
+html[data-myspace-hide~="merch"] ytd-watch-flexy #offer-module {
   display: none !important;
 }
 
-html[data-mytools-hide~="fundraisers"] ytd-donation-shelf-renderer,
-html[data-mytools-hide~="fundraisers"] ytd-watch-flexy #donation-shelf {
+html[data-myspace-hide~="fundraisers"] ytd-donation-shelf-renderer,
+html[data-myspace-hide~="fundraisers"] ytd-watch-flexy #donation-shelf {
   display: none !important;
 }
 
-html[data-mytools-hide~="endScreenVideos"] .html5-endscreen,
-html[data-mytools-hide~="endScreenVideos"] .ytp-endscreen-content,
-html[data-mytools-hide~="endScreenVideos"] .ytp-fullscreen-grid-stills-container {
+html[data-myspace-hide~="endScreenVideos"] .html5-endscreen,
+html[data-myspace-hide~="endScreenVideos"] .ytp-endscreen-content,
+html[data-myspace-hide~="endScreenVideos"] .ytp-fullscreen-grid-stills-container {
   display: none !important;
 }
 
-html[data-mytools-hide~="endScreenCards"] .ytp-ce-element.ytp-ce-element {
+html[data-myspace-hide~="endScreenCards"] .ytp-ce-element.ytp-ce-element {
   display: none !important;
 }
 
-html[data-mytools-hide~="infoCards"] .ytp-cards-teaser,
-html[data-mytools-hide~="infoCards"] button.ytp-cards-button,
-html[data-mytools-hide~="infoCards"] .iv-branding,
-html[data-mytools-hide~="infoCards"] .annotation {
+html[data-myspace-hide~="infoCards"] .ytp-cards-teaser,
+html[data-myspace-hide~="infoCards"] button.ytp-cards-button,
+html[data-myspace-hide~="infoCards"] .iv-branding,
+html[data-myspace-hide~="infoCards"] .annotation {
   display: none !important;
 }

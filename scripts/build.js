@@ -92,7 +92,7 @@ if (problems.length) {
 }
 
 fs.mkdirSync(DIST, { recursive: true })
-const zipPath = path.join(DIST, `mytools-${manifest.version}.zip`)
+const zipPath = path.join(DIST, `myspace-${manifest.version}.zip`)
 fs.rmSync(zipPath, { force: true })
 execFileSync('zip', ['-r', '-X', '-q', zipPath, '.', '-x', '.*', '-x', '*/.*'], { cwd: SRC })
 

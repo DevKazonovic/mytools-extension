@@ -1,6 +1,6 @@
 (() => {
-  const BUTTON = 'mytools-file-list-button'
-  const STATE = 'data-mytools-file-list'
+  const BUTTON = 'myspace-file-list-button'
+  const STATE = 'data-myspace-file-list'
   const observer = new MutationObserver(schedule)
   let settings = fileListSettings.defaults
   let scheduled = false
@@ -13,7 +13,7 @@
     button.addEventListener('click', () => {
       chrome.storage.sync
         .set({ [fileListSettings.key]: { ...settings, fileListCollapsed: !settings.fileListCollapsed } })
-        .catch((error) => console.error('MyTools could not save the file list state.', error))
+        .catch((error) => console.error('MySpace could not save the file list state.', error))
     })
     return button
   }

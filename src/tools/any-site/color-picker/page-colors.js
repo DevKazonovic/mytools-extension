@@ -1,7 +1,7 @@
 (() => {
-  if (globalThis.mytoolsPageColors) return
+  if (globalThis.myspacePageColors) return
 
-  const HOST_ID = 'mytools-color-highlight'
+  const HOST_ID = 'myspace-color-highlight'
   const LIMIT = 48
   let found = new Map()
   let probe = null
@@ -16,7 +16,7 @@
     probe.fillStyle = value
     probe.fillRect(0, 0, 1, 1)
     const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data
-    const hex = a === 0 ? null : mytoolsColors.toHex({ r, g, b, a: a / 255 })
+    const hex = a === 0 ? null : myspaceColors.toHex({ r, g, b, a: a / 255 })
     cache.set(value, hex)
     return hex
   }
@@ -78,5 +78,5 @@
     return shown
   }
 
-  globalThis.mytoolsPageColors = { analyze, highlight, clear }
+  globalThis.myspacePageColors = { analyze, highlight, clear }
 })()

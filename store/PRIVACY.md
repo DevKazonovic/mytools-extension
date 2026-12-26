@@ -1,10 +1,10 @@
-# Privacy policy, MyTools
+# Privacy policy, MySpace
 
 Version 2.1.0
 
 ## The short version
 
-MyTools collects nothing. There is no account, no analytics, no tracking, no server of ours and no
+MySpace collects nothing. There is no account, no analytics, no tracking, no server of ours and no
 remote code. Everything it reads stays in your browser, and the files it makes are saved only on your
 computer. The one thing it downloads by itself is the Ad Blocker's lists, once a day.
 
@@ -36,7 +36,7 @@ Each tool reads a page only to do its own job, inside your browser.
 - **Video Downloader** reads the network requests pages make, to find their videos. It does so on GitHub
   and YouTube, and on every other site only after you click **Allow** in its view. It copies the video a
   player loads only after you start a recording or a YouTube save.
-- **Screenshot** reads the tab you capture, when you open MyTools on it or press its shortcut. The
+- **Screenshot** reads the tab you capture, when you open MySpace on it or press its shortcut. The
   screenshot lives only in its own tab until you save it or close the tab.
 - **Color Picker** reads the page when you start the eyedropper or open its view on that page, to show
   the color under the cursor and the colors the page uses.
@@ -68,12 +68,12 @@ Each tool reads a page only to do its own job, inside your browser.
 ## Removing your data
 
 Uninstalling the extension removes everything it stored. To take back access you gave with **Allow**, open
-`chrome://extensions`, click **Details** on MyTools and change it under **Site access**.
+`chrome://extensions`, click **Details** on MySpace and change it under **Site access**.
 
 ## Contact
 
 Questions about this policy can be sent to the support address on the Chrome Web Store listing, or
-opened as an issue at <https://github.com/DevKazonovic/mytools-extension/issues>.
+opened as an issue at <https://github.com/DevKazonovic/myspace-extension/issues>.
 
 ---
 

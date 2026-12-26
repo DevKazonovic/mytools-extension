@@ -1,4 +1,4 @@
-function mytoolsYouTubeShield(rules) {
+function myspaceYouTubeShield(rules) {
   'use strict'
   const hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key)
   const NativeResponse = self.Response

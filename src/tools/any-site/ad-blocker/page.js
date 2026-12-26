@@ -1,9 +1,9 @@
 (() => {
-  if (globalThis.mytoolsAdBlockerPage) return
-  globalThis.mytoolsAdBlockerPage = true
+  if (globalThis.myspaceAdBlockerPage) return
+  globalThis.myspaceAdBlockerPage = true
   const host = location.hostname
   if (!host) return
-  const { chainOf, bucketKey } = mytoolsAdBlockerHosts
+  const { chainOf, bucketKey } = myspaceAdBlockerHosts
   const top = window === window.top
   const rule = (selector) => `${selector}{display:none!important}`
 

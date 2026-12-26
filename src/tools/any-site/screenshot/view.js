@@ -25,11 +25,11 @@ async function start(mode) {
       await chrome.scripting.executeScript({ target: { tabId: current.id }, files: [SELECT_FILE] })
     } else {
       const answer = await chrome.runtime.sendMessage({ type: 'screenshot:start', tabId: current.id, mode })
-      if (!answer?.ok) throw new Error(answer?.message ?? 'MyTools did not answer.')
+      if (!answer?.ok) throw new Error(answer?.message ?? 'MySpace did not answer.')
     }
     window.close()
   } catch (error) {
-    report(`MyTools could not start the screenshot: ${error.message}`)
+    report(`MySpace could not start the screenshot: ${error.message}`)
   }
 }
 
@@ -39,7 +39,7 @@ function wire() {
   $('shortcut-button').addEventListener('click', () => {
     chrome.tabs
       .create({ url: 'chrome://extensions/shortcuts' })
-      .catch((error) => report(`MyTools could not open Chrome’s keyboard shortcuts page: ${error.message}`))
+      .catch((error) => report(`MySpace could not open Chrome’s keyboard shortcuts page: ${error.message}`))
   })
 }
 
@@ -56,6 +56,6 @@ export async function open(tab) {
     $('shortcut-keys').textContent = shortcut || 'Not set'
     $('shortcut-button').textContent = shortcut ? 'Change' : 'Set'
   } catch (error) {
-    report(`MyTools could not load the keyboard shortcut: ${error.message}`)
+    report(`MySpace could not load the keyboard shortcut: ${error.message}`)
   }
 }

@@ -1,7 +1,7 @@
 (() => {
-  if (globalThis.mytoolsColorPicker) return
+  if (globalThis.myspaceColorPicker) return
 
-  const HOST_ID = 'mytools-color-picker'
+  const HOST_ID = 'myspace-color-picker'
   const GRID = 11
   const CELL = 10
   const DRAG_MIN = 4
@@ -96,8 +96,8 @@
     context.strokeStyle = '#000000'
     context.strokeRect(start - ratio, start - ratio, cells * CELL * ratio + 2 * ratio, cells * CELL * ratio + 2 * ratio)
     const color = session.drag?.moved ? areaColor() : sampleAt(point)
-    session.swatch.style.background = mytoolsColors.toHex(color)
-    session.value.textContent = mytoolsColors.format(color, settings.format)
+    session.swatch.style.background = myspaceColors.toHex(color)
+    session.value.textContent = myspaceColors.format(color, settings.format)
     session.element.textContent = session.drag?.moved ? `Average of ${Math.round(session.drag.width)} × ${Math.round(session.drag.height)} px` : describe(point)
     const lens = session.lens
     const width = lens.offsetWidth
@@ -142,13 +142,13 @@
   async function pick(color) {
     const { host, layer, settings } = session
     layer.hidden = true
-    const hex = mytoolsColors.toHex(color)
-    const text = mytoolsColors.format(color, settings.format)
+    const hex = myspaceColors.toHex(color)
+    const text = myspaceColors.format(color, settings.format)
     const copied = settings.autoCopy ? await copy(text) : false
-    remember(hex).catch((error) => console.warn('MyTools could not save the color.', error))
+    remember(hex).catch((error) => console.warn('MySpace could not save the color.', error))
     const toast = element('div', 'toast', host.shadowRoot)
     element('span', 'swatch', toast).style.background = hex
-    element('span', '', toast).textContent = copied ? `Copied ${text}` : settings.autoCopy ? `Picked ${text}. Open MyTools to copy it.` : `Picked ${text}`
+    element('span', '', toast).textContent = copied ? `Copied ${text}` : settings.autoCopy ? `Picked ${text}. Open MySpace to copy it.` : `Picked ${text}`
     const current = session
     current.closing = setTimeout(() => {
       if (session === current) stop()
@@ -249,7 +249,7 @@
       layer.hidden = true
       try {
         const { sRGBHex } = await new EyeDropper().open()
-        await pick(mytoolsColors.parse(sRGBHex))
+        await pick(myspaceColors.parse(sRGBHex))
       } catch {
         stop()
       }
@@ -260,5 +260,5 @@
     draw()
   }
 
-  globalThis.mytoolsColorPicker = { start, stop }
+  globalThis.myspaceColorPicker = { start, stop }
 })()

@@ -1,6 +1,6 @@
-# MyTools
+# MySpace
 
-A Chrome extension with tools for the page you are on, one tool for each job. Click its icon to see the tools in tabs, one tab for each site they work on, then click one to open it. When the tabs are wider than the popup, scroll the tab row sideways. Type in the search box to find a tool in every tab, and Enter opens the first match. The pin button adds a tool to the Pinned tab, which comes first and is where MyTools opens once you pin a tool; drag pinned tools into your own order, or move the focused one with Alt+Up and Alt+Down. The gear button opens Settings, where Show in MyTools hides the tools you don't use from the tabs, Pinned and search. A hidden tool still works on pages and in DevTools, and keeps its pin for when you show it again.
+A Chrome extension with tools for the page you are on, one tool for each job. Click its icon to see the tools in tabs, one tab for each site they work on, then click one to open it. When the tabs are wider than the popup, scroll the tab row sideways. Type in the search box to find a tool in every tab, and Enter opens the first match. The pin button adds a tool to the Pinned tab, which comes first and is where MySpace opens once you pin a tool; drag pinned tools into your own order, or move the focused one with Alt+Up and Alt+Down. The gear button opens Settings, where Show in MySpace hides the tools you don't use from the tabs, Pinned and search. A hidden tool still works on pages and in DevTools, and keeps its pin for when you show it again.
 
 | Site | Tool | What it does |
 | --- | --- | --- |
@@ -21,9 +21,9 @@ To run it from this repository:
 
 1. Clone it, open `chrome://extensions` and turn on Developer mode.
 2. Click Load unpacked and pick the `src` folder.
-3. Pin MyTools from the puzzle icon, so its button stays in the toolbar.
+3. Pin MySpace from the puzzle icon, so its button stays in the toolbar.
 
-Chrome ties an unpacked extension to its folder, so moving or renaming the folder makes a new extension with empty lists. After a file changes, click the reload button on the MyTools card in `chrome://extensions`. Hide Distractions and the GitHub tools restart by themselves in tabs that are already open; reload the tabs of other sites.
+Chrome ties an unpacked extension to its folder, so moving or renaming the folder makes a new extension with empty lists. After a file changes, click the reload button on the MySpace card in `chrome://extensions`. Hide Distractions and the GitHub tools restart by themselves in tabs that are already open; reload the tabs of other sites.
 
 ## Any site
 
@@ -38,19 +38,19 @@ Blocks ads and trackers with the lists Brave uses by default:
 | EasyPrivacy | Trackers | `easylist.to` |
 | uBlock privacy | Trackers | uBlock's `uAssets` on GitHub |
 
-MyTools downloads the lists when it is installed or reloaded and again every day, and **Update now** downloads them at once. It turns them into three things:
+MySpace downloads the lists when it is installed or reloaded and again every day, and **Update now** downloads them at once. It turns them into three things:
 
-- Chrome blocking rules for ad and tracker requests. Chrome lets an extension hold 30,000 of these, so MyTools packs the ad domains of a list into shared rules (about 18,000 rules in all). Filters that need features Chrome's rules do not have, such as redirects or regular expressions, are skipped, and the tool's view says how many.
+- Chrome blocking rules for ad and tracker requests. Chrome lets an extension hold 30,000 of these, so MySpace packs the ad domains of a list into shared rules (about 18,000 rules in all). Filters that need features Chrome's rules do not have, such as redirects or regular expressions, are skipped, and the tool's view says how many.
 - Hiding rules for the empty boxes ads leave behind, both the ones for every site and the ones written for a given site.
-- uBlock's YouTube rules, which strip the ad data out of YouTube's player, its first page load and the Shorts feed. They run only after you turn on **Allow user scripts** on MyTools' details page in `chrome://extensions`, which the tool's view links to. uBlock's newest YouTube tricks, which rewrite YouTube's own scripts, need uBlock's full script engine and are not run.
+- uBlock's YouTube rules, which strip the ad data out of YouTube's player, its first page load and the Shorts feed. They run only after you turn on **Allow user scripts** on MySpace's details page in `chrome://extensions`, which the tool's view links to. uBlock's newest YouTube tricks, which rewrite YouTube's own scripts, need uBlock's full script engine and are not run.
 
-If a list cannot be downloaded, MyTools keeps using the last copy it saved and says so in the view. **Block ads** turns everything off at once, and **Block on** the current site lets that site and its subdomains show their ads, for a site that refuses to work with an ad blocker. Either switch reloads the current tab once Chrome has the new rules, so the change shows at once.
+If a list cannot be downloaded, MySpace keeps using the last copy it saved and says so in the view. **Block ads** turns everything off at once, and **Block on** the current site lets that site and its subdomains show their ads, for a site that refuses to work with an ad blocker. Either switch reloads the current tab once Chrome has the new rules, so the change shows at once.
 
 ### Screenshot
 
 Takes a screenshot of the tab you are on, in one of three ways:
 
-- **Entire page** scrolls down the page and captures all of it. A header that stays on screen shows once at the top, and a bar fixed to the bottom shows once at the end. When a page scrolls inside a box instead of the whole window, like many web apps, it captures the whole box. Alt+Shift+S (⌥⇧S on a Mac) starts it without opening MyTools; change the keys at `chrome://extensions/shortcuts`.
+- **Entire page** scrolls down the page and captures all of it. A header that stays on screen shows once at the top, and a bar fixed to the bottom shows once at the end. When a page scrolls inside a box instead of the whole window, like many web apps, it captures the whole box. Alt+Shift+S (⌥⇧S on a Mac) starts it without opening MySpace; change the keys at `chrome://extensions/shortcuts`.
 - **Visible part** captures what you see in the tab.
 - **Selected area** dims the page so you can drag a box over the part you want. A click without dragging, or Escape, cancels it.
 
@@ -87,7 +87,7 @@ await browser.setCookie(...cookies)
 
 Older Puppeteer versions take the same list with `page.setCookie(...cookies)`.
 
-The first time you export a site, Chrome asks you to let MyTools read that site's cookies. MyTools never gets cookies of a site you did not allow. To take the access back, open `chrome://extensions`, click **Details** on MyTools and remove the site under **Site access**.
+The first time you export a site, Chrome asks you to let MySpace read that site's cookies. MySpace never gets cookies of a site you did not allow. To take the access back, open `chrome://extensions`, click **Details** on MySpace and remove the site under **Site access**.
 
 Anyone with the file can sign in to that site as you, so keep it private, like a password.
 
@@ -104,7 +104,7 @@ The tab follows DevTools' light or dark theme. A request shows once it has finis
 
 ### JSON Formatter
 
-Open any address that returns JSON, like an API endpoint or a `.json` file, and MyTools shows it as a tree instead of one long line of text.
+Open any address that returns JSON, like an API endpoint or a `.json` file, and MySpace shows it as a tree instead of one long line of text.
 
 - The tree folds like the GraphQL Inspector's: click an arrow or a folded `{…}`, and folded parts show how many keys or items they hold. Option-click (Alt-click on Windows) folds or opens a whole branch, and **Expand all** and **Collapse all** sit in the toolbar.
 - **Find** counts the matches in folded parts too and opens the part around the match it shows. Enter and Shift+Enter step through them.
@@ -112,7 +112,7 @@ Open any address that returns JSON, like an API endpoint or a `.json` file, and 
 - Web addresses in the data are links that open in a new tab. **Raw** shows the text exactly as it came, and **Copy** copies the formatted JSON, or the original text in Raw.
 - Type `json` in that page's console to work with the data.
 - Big files stay fast: the tree opens folded after its first 3,000 rows, so a file of several megabytes shows in under a second. Find and Expand all open the rest.
-- It formats pages whose type is JSON, including types like `application/ld+json`, and plain-text pages whose text is JSON, such as raw files on GitHub. To format `.json` files you open from your computer, turn on **Allow access to file URLs** on MyTools' details page in `chrome://extensions`.
+- It formats pages whose type is JSON, including types like `application/ld+json`, and plain-text pages whose text is JSON, such as raw files on GitHub. To format `.json` files you open from your computer, turn on **Allow access to file URLs** on MySpace's details page in `chrome://extensions`.
 
 Its view has one switch, **Format JSON pages**, which turns it off and on in open tabs at once.
 
@@ -121,8 +121,8 @@ Its view has one switch, **Format JSON pages**, which turns it off and on in ope
 Finds the videos, audio and subtitles a page loads and saves them as files. HLS (`.m3u8`) and DASH (`.mpd`) streams come in many small pieces, and it joins them into one MP4 inside Chrome, with no website, server or extra app in between.
 
 - The first time, click **Allow** in its view. It reads the network requests pages make to find their videos, so Chrome asks for access to every site. Record mode works without it.
-- The MyTools icon shows how many videos the open tab has. The view lists them with a row for each quality, with the length and about how big the file will be, and **Audio only**, which saves an M4A. Plain video, audio and subtitle files download as they are.
-- It asks for the pieces with the page's own address, cookies and tokens, so servers that only answer their own player answer MyTools too. Encrypted HLS (AES-128) is decrypted. Pieces download six at a time and retry by themselves.
+- The MySpace icon shows how many videos the open tab has. The view lists them with a row for each quality, with the length and about how big the file will be, and **Audio only**, which saves an M4A. Plain video, audio and subtitle files download as they are.
+- It asks for the pieces with the page's own address, cookies and tokens, so servers that only answer their own player answer MySpace too. Encrypted HLS (AES-128) is decrypted. Pieces download six at a time and retry by themselves.
 - **Downloads** shows each file's progress, size and speed with **Cancel**, and **Show in folder** once Chrome has saved it. Downloads keep going when the popup closes.
 - A live stream gets **Record** instead. It records from now until you press **Stop and save**, skips a missing piece, and keeps the recording if the stream stops answering.
 - **Record mode** is for players that hide their video's address. Press **Start recording**, then play the video from where the file should start: it copies the video data the player loads, at its original quality, and saves an MP4 when the video ends or when you press **Stop and save**. It keeps only the main video and its sound, so an ad that plays first stays out of the file. **Speed** plays the video up to 16 times faster, so a long video records sooner.
@@ -178,13 +178,13 @@ Everything stays in Chrome's extension storage, and nothing leaves the browser e
 
 - The tool list keeps your pinned tools, their order and the tools you hid in Chrome's sync storage.
 - Ad Blocker keeps the last copy of each list and what it built from them on this computer, and its switches in Chrome's sync storage. It downloads the lists from `easylist.to` and GitHub, and sends nothing anywhere.
-- Video Downloader keeps the videos it found in each tab, with the request headers it needs to fetch them, and its list of downloads, in Chrome's memory for the session. Closing Chrome clears them, and a tab's list clears when the tab opens another page or closes. It sends a video's requests only to that video's own server, through rules that change only MyTools' own requests and end when Chrome closes, and the files go to Chrome's downloads folder. While it saves a YouTube video, it leaves a mark in that tab's YouTube session so YouTube sends H.264 after the reload, and removes it when the save ends.
+- Video Downloader keeps the videos it found in each tab, with the request headers it needs to fetch them, and its list of downloads, in Chrome's memory for the session. Closing Chrome clears them, and a tab's list clears when the tab opens another page or closes. It sends a video's requests only to that video's own server, through rules that change only MySpace's own requests and end when Chrome closes, and the files go to Chrome's downloads folder. While it saves a YouTube video, it leaves a mark in that tab's YouTube session so YouTube sends H.264 after the reload, and removes it when the save ends.
 - Hide Distractions keeps its switches in Chrome's sync storage, so they follow your Chrome profile to your other computer.
 - Color Picker keeps every color you pick or copy, and the color you last used, on this computer, and its settings in Chrome's sync storage. It reads a page only when you start the eyedropper or open its view on that page.
 - Export Cookies keeps nothing. It reads a site's cookies only while its view is open on that site, and only for sites you allowed.
 - JSON Formatter keeps only its switch, in Chrome's sync storage. It never stores the pages it formats.
 - GraphQL Inspector keeps the requests it shows only while DevTools stays open, and its toolbar choices in Chrome's sync storage. It sends nothing anywhere.
-- Screenshot keeps nothing. A screenshot lives only in its tab until you save it or close the tab, and the tool reaches only the tab you capture, when you open MyTools or press its shortcut on it.
+- Screenshot keeps nothing. A screenshot lives only in its tab until you save it or close the tab, and the tool reaches only the tab you capture, when you open MySpace or press its shortcut on it.
 - The GitHub tools keep their settings, and whether you collapsed the file list, in Chrome's sync storage, so they follow your Chrome profile to your other computer.
 
 ## How it is built
@@ -201,7 +201,7 @@ src/shared/ui.css          the look every view uses
 src/shared/json-view.js, src/shared/json-view.css   the JSON tree the GraphQL Inspector and the JSON Formatter share; it builds folded parts when they open
 src/shared/find.js         Find over the JSON tree and code blocks
 src/shared/watch-settings.js   reads a tool's settings on a site's pages, follows their changes, and hands over to a newer copy
-src/shared/reinject.js     after MyTools is installed or reloaded, starts the tools that follow settings in tabs already open
+src/shared/reinject.js     after MySpace is installed or reloaded, starts the tools that follow settings in tabs already open
 src/tools/index.js         the tool list the popup shows
 src/tools/<site>/          one folder per site, with the code its tools share
 src/tools/<site>/<tool>/   one folder per tool
@@ -224,9 +224,9 @@ A page script that loads modules into the page, as the JSON Formatter does with 
 
 1. Make `src/tools/<site>/<tool>/` with its `view.html`, `view.js`, `icon.svg` and the files that run on the site.
 2. Add it to `src/tools/index.js`: its `id`, `site`, `folder`, `name` and `note`, plus `scripts` for any plain script its view needs first.
-3. In `src/manifest.json`, add its page files to its site's content script group, or a new group for a new site. Add the site to `host_permissions` only when the tool injects scripts or fetches there itself, or when its page script uses `watchSettings`, so MyTools can start it in tabs already open after a reload.
+3. In `src/manifest.json`, add its page files to its site's content script group, or a new group for a new site. Add the site to `host_permissions` only when the tool injects scripts or fetches there itself, or when its page script uses `watchSettings`, so MySpace can start it in tabs already open after a reload.
 4. If it has a background part, add the file to `src/background.js`. If it has a DevTools part, import it in `src/devtools.js`.
-5. Run `npm run build`, which checks that every file the manifest and the tool list name exists, then reload MyTools in `chrome://extensions`.
+5. Run `npm run build`, which checks that every file the manifest and the tool list name exists, then reload MySpace in `chrome://extensions`.
 
 Rules that keep the tools apart:
 
@@ -234,13 +234,13 @@ Rules that keep the tools apart:
 - Every storage key and message type starts with the tool's id and a colon (`color-picker:history`, `screenshot:start`).
 - Plain scripts on the same site, in the background, or loaded for views share one scope. Keep a tool's code inside a function, as the GitHub page scripts do, or start its top-level names with the tool's name.
 - Views use the classes in `src/shared/ui.css`.
-- `watchSettings` returns a signal that aborts when a newer copy of the same tool starts on the page, for example after MyTools reloads. A page script stops its observers and timers and removes what it added to the page then, and passes the signal to its page listeners.
+- `watchSettings` returns a signal that aborts when a newer copy of the same tool starts on the page, for example after MySpace reloads. A page script stops its observers and timers and removes what it added to the page then, and passes the signal to its page listeners.
 
 ## Releasing
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Checks `src/` and packages it as `dist/mytools-<version>.zip` |
+| `npm run build` | Checks `src/` and packages it as `dist/myspace-<version>.zip` |
 | `npm run assets` | Makes the store screenshots, promo tiles and icon in `store/assets/` |
 | `npm run cws-listing` | Puts the store text and images in the developer dashboard, as [store/LISTING.md](store/LISTING.md) says |
 | `npm run cws-token` | Makes a refresh token for the store's API |

@@ -1,5 +1,5 @@
 (() => {
-  if (globalThis.mytoolsScreenshot) return
+  if (globalThis.myspaceScreenshot) return
 
   const STYLE = '* { scroll-behavior: auto !important; scrollbar-width: none !important; } *::-webkit-scrollbar { display: none !important; }'
   const WATCHDOG_MS = 15000
@@ -86,7 +86,7 @@
   }
 
   async function show(x, y, firstRow, lastRow) {
-    if (!state) throw new Error('The page was reset while MyTools captured it. Start the capture again.')
+    if (!state) throw new Error('The page was reset while MySpace captured it. Start the capture again.')
     keepAlive()
     for (const { element, top, value, priority } of state.fixed) {
       if (!(top ? firstRow : lastRow)) element.style.setProperty('visibility', 'hidden', 'important')
@@ -111,5 +111,5 @@
     state = null
   }
 
-  globalThis.mytoolsScreenshot = { prepare, show, restore }
+  globalThis.myspaceScreenshot = { prepare, show, restore }
 })()

@@ -151,7 +151,7 @@
         if (hasHeader(view)) info.init = view.slice()
         if (recording) send(info, view.slice())
       } catch (error) {
-        console.warn('MyTools could not copy a piece of this video.', error)
+        console.warn('MySpace could not copy a piece of this video.', error)
       }
     }
     return appendBuffer.call(this, data)

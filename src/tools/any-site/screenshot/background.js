@@ -14,7 +14,7 @@
 
   chrome.commands.onCommand.addListener((command, tab) => {
     if (command !== 'capture-page' || tab?.id === undefined) return
-    openCapture(tab, { mode: 'page' }).catch((error) => console.warn('MyTools could not start the screenshot.', error.message))
+    openCapture(tab, { mode: 'page' }).catch((error) => console.warn('MySpace could not start the screenshot.', error.message))
   })
 
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

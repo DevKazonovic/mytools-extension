@@ -80,7 +80,7 @@ async function store(changes) {
     report('')
   } catch (error) {
     render(previous)
-    report(`MyTools could not save this setting: ${error.message}`)
+    report(`MySpace could not save this setting: ${error.message}`)
   }
 }
 
@@ -97,7 +97,7 @@ export async function open() {
     render({ ...defaults, ...stored[key] })
   } catch (error) {
     for (const element of $('form').elements) element.disabled = true
-    report(`MyTools could not load the settings: ${error.message}`)
+    report(`MySpace could not load the settings: ${error.message}`)
   } finally {
     $('form').removeAttribute('aria-busy')
   }

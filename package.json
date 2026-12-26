@@ -1,5 +1,5 @@
 {
-  "name": "mytools-extension",
+  "name": "myspace-extension",
   "private": true,
   "description": "A Chrome extension with tools for the page you are on: an ad blocker, a video downloader, screenshots, a color picker, cookie exports, a GraphQL inspector, a JSON formatter, and YouTube and GitHub tools.",
   "license": "MIT AND GPL-3.0-or-later",
@@ -7,7 +7,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/DevKazonovic/mytools-extension.git"
+    "url": "https://github.com/DevKazonovic/myspace-extension.git"
   },
   "scripts": {
     "build": "node scripts/build.js",

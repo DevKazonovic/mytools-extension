@@ -36,7 +36,7 @@
       .map((host) => ({
         id: `ad-blocker-${host.replace(/\./g, '-')}`,
         matches: [`https://${host}/*`],
-        js: [{ code: `(${mytoolsYouTubeShield})(${JSON.stringify(rules[host])});` }],
+        js: [{ code: `(${myspaceYouTubeShield})(${JSON.stringify(rules[host])});` }],
         runAt: 'document_start',
         world: 'MAIN',
         allFrames: true,
@@ -60,7 +60,7 @@
   }
 
   async function applyNetwork(rules) {
-    const removeRuleIds = (await chrome.declarativeNetRequest.getDynamicRules()).filter((rule) => rule.id >= mytoolsFilters.FIRST_RULE_ID).map((rule) => rule.id)
+    const removeRuleIds = (await chrome.declarativeNetRequest.getDynamicRules()).filter((rule) => rule.id >= myspaceFilters.FIRST_RULE_ID).map((rule) => rule.id)
     let addRules = rules
     for (let attempt = 0; attempt < 100; attempt++) {
       try {
@@ -79,7 +79,7 @@
     const cacheKey = `ad-blocker:list:${list.id}`
     try {
       const lines = []
-      for (const source of list.sources) for (const line of await mytoolsFilters.expand(source, fetchText)) lines.push(line)
+      for (const source of list.sources) for (const line of await myspaceFilters.expand(source, fetchText)) lines.push(line)
       await chrome.storage.local.set({ [cacheKey]: lines.join('\n') })
       return { lines, report: { id: list.id, ok: true, filters: lines.length } }
     } catch (error) {
@@ -107,13 +107,13 @@
       }
       if (!lists.length) throw new Error('No list could be downloaded. Check the internet connection, then update again.')
       lap('download')
-      const compiled = mytoolsFilters.compile(lists, adBlockerYouTubeHosts)
+      const compiled = myspaceFilters.compile(lists, adBlockerYouTubeHosts)
       lap('compile')
       const network = await applyNetwork(compiled.network)
       lap('rules')
       const data = { 'ad-blocker:generic': compiled.generic, 'ad-blocker:generic-css': css(compiled.generic), 'ad-blocker:youtube': compiled.youtube }
-      const buckets = Array.from({ length: mytoolsAdBlockerHosts.BUCKETS }, () => ({}))
-      for (const [host, entry] of compiled.hosts) buckets[mytoolsAdBlockerHosts.bucketOf(host)][host] = entry
+      const buckets = Array.from({ length: myspaceAdBlockerHosts.BUCKETS }, () => ({}))
+      for (const [host, entry] of compiled.hosts) buckets[myspaceAdBlockerHosts.bucketOf(host)][host] = entry
       buckets.forEach((bucket, index) => {
         data[`ad-blocker:hosts:${index}`] = bucket
       })
@@ -157,16 +157,16 @@
   }
 
   chrome.runtime.onInstalled.addListener(() => {
-    setup().catch((error) => console.warn('MyTools could not set up the ad blocker.', error.message))
+    setup().catch((error) => console.warn('MySpace could not set up the ad blocker.', error.message))
   })
   chrome.runtime.onStartup.addListener(() => {
-    setup().catch((error) => console.warn('MyTools could not start the ad blocker.', error.message))
+    setup().catch((error) => console.warn('MySpace could not start the ad blocker.', error.message))
   })
   chrome.alarms.onAlarm.addListener((alarm) => {
-    if (alarm.name === ALARM) update().catch((error) => console.warn('MyTools could not update the ad blocker lists.', error.message))
+    if (alarm.name === ALARM) update().catch((error) => console.warn('MySpace could not update the ad blocker lists.', error.message))
   })
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'sync' && changes[adBlockerSettings.key]) applySwitches().catch((error) => console.warn('MyTools could not apply the ad blocker settings.', error.message))
+    if (area === 'sync' && changes[adBlockerSettings.key]) applySwitches().catch((error) => console.warn('MySpace could not apply the ad blocker settings.', error.message))
   })
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message?.type === 'ad-blocker:update') {

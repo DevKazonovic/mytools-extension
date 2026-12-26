@@ -65,7 +65,7 @@ function capture(entry) {
         request.bodyState = 'ready'
       } catch (error) {
         request.bodyState = 'failed'
-        request.bodyError = `MyTools could not read this response: ${error.message}`
+        request.bodyError = `MySpace could not read this response: ${error.message}`
       }
     }
     emit()
@@ -77,7 +77,7 @@ chrome.storage.sync
   .then((stored) => {
     settings = { ...defaults, ...stored[key] }
   })
-  .catch((error) => console.warn('MyTools could not read the GraphQL Inspector settings.', error.message))
+  .catch((error) => console.warn('MySpace could not read the GraphQL Inspector settings.', error.message))
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'sync' && changes[key]) settings = { ...defaults, ...changes[key].newValue }
 })
@@ -88,8 +88,8 @@ chrome.devtools.network.onNavigated.addListener(() => {
 chrome.devtools.panels.create('GraphQL', '/icons/icon-32.png', '/tools/any-site/graphql-inspector/panel.html', (panel) => {
   panel.onShown.addListener((shown) => {
     panelWindow = shown
-    shown.mytoolsGraphqlStore = store
-    shown.dispatchEvent(new Event('mytools-graphql-shown'))
+    shown.myspaceGraphqlStore = store
+    shown.dispatchEvent(new Event('myspace-graphql-shown'))
   })
-  panel.onHidden.addListener(() => panelWindow?.dispatchEvent(new Event('mytools-graphql-hidden')))
+  panel.onHidden.addListener(() => panelWindow?.dispatchEvent(new Event('myspace-graphql-hidden')))
 })

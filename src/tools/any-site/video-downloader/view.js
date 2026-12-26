@@ -45,7 +45,7 @@ async function run(type, fields = {}, button = null) {
   if (button) button.disabled = true
   try {
     const reply = await chrome.runtime.sendMessage({ type: `video-downloader:${type}`, ...fields })
-    if (!reply?.ok) throw new Error(reply?.error ?? 'MyTools did not answer. Reload MyTools on chrome://extensions and try again.')
+    if (!reply?.ok) throw new Error(reply?.error ?? 'MySpace did not answer. Reload MySpace on chrome://extensions and try again.')
     return reply.value
   } catch (error) {
     report(error.message)
@@ -112,7 +112,7 @@ function card(item) {
   const { info } = item
   if (!info) box.append(row('Checking the stream…', ''))
   else if (info.protected) box.append(row('Protected (DRM), so it can’t be saved.', ''))
-  else if (info.error) box.append(row('MyTools could not read this stream.', info.error, button('Try again', (node) => run('analyze', { tabId: tab.id }, node))))
+  else if (info.error) box.append(row('MySpace could not read this stream.', info.error, button('Try again', (node) => run('analyze', { tabId: tab.id }, node))))
   else if (info.unsupported) box.append(row(info.unsupported, ''))
   else if (info.live) {
     const best = info.qualities[0]

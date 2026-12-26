@@ -3,14 +3,14 @@ youtube.js, the part of the Ad Blocker that removes YouTube's video ads, is adap
 object-prune.js and set-constant.js.
 
 Copyright (C) 2019-present Raymond Hill
-Changed for MyTools by DevKazonovic on 2026-11-28: it is one function that runs without uBlock's
-scriptlet engine and holds only the scriptlets MyTools uses.
+Changed for MySpace by DevKazonovic on 2026-11-28: it is one function that runs without uBlock's
+scriptlet engine and holds only the scriptlets MySpace uses.
 
 youtube.js is free software: you can redistribute it and/or modify it under the terms of the GNU General
 Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
 option) any later version. It is distributed without any warranty. The license is in
 LICENSE-GPL-3.0.txt, beside this file.
 
-Every other file of MyTools is under the MIT License. The packaged extension includes youtube.js, so the
+Every other file of MySpace is under the MIT License. The packaged extension includes youtube.js, so the
 package as a whole is shared under the GNU General Public License, version 3 or later. Its source is at
-https://github.com/DevKazonovic/mytools-extension.
+https://github.com/DevKazonovic/myspace-extension.

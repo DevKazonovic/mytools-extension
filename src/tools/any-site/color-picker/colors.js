@@ -1,4 +1,4 @@
-var mytoolsColors = (() => {
+var myspaceColors = (() => {
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max)
   const round = (value, places = 0) => Math.round(value * 10 ** places) / 10 ** places
   const hexPart = (value) => clamp(Math.round(value), 0, 255).toString(16).padStart(2, '0')

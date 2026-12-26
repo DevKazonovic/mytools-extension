@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "MyTools",
+  "name": "MySpace",
   "version": "2.1.0",
   "description": "Ad blocker, video downloader, screenshots, color picker, cookie export, JSON, GraphQL, YouTube and GitHub tools, in one popup.",
   "minimum_chrome_version": "130",
@@ -16,7 +16,7 @@
     "https://www.youtube-nocookie.com/*"
   ],
   "action": {
-    "default_title": "MyTools",
+    "default_title": "MySpace",
     "default_popup": "popup/index.html",
     "default_icon": {
       "16": "icons/icon-16.png",

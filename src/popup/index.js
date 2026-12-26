@@ -128,7 +128,7 @@ async function savePinned(next, { focus, announce }) {
   } catch (error) {
     pinned = previous
     renderHome()
-    showError('home-error', `MyTools could not save your pinned tools: ${error.message}`)
+    showError('home-error', `MySpace could not save your pinned tools: ${error.message}`)
   }
 }
 
@@ -302,7 +302,7 @@ async function saveHidden() {
   } catch (error) {
     hidden = previous
     syncSwitches()
-    showError('settings-error', `MyTools could not save this change: ${error.message}`)
+    showError('settings-error', `MySpace could not save this change: ${error.message}`)
   }
 }
 
@@ -333,8 +333,8 @@ document.getElementById('failed-retry').addEventListener('click', () => failedTo
 renderSettings()
 renderHome()
 if (stored.error) {
-  showError('home-error', `MyTools could not load your pinned and hidden tools: ${stored.error.message}`)
-  showError('settings-error', `MyTools could not load your hidden tools, so these switches are locked until you open MyTools again: ${stored.error.message}`)
+  showError('home-error', `MySpace could not load your pinned and hidden tools: ${stored.error.message}`)
+  showError('settings-error', `MySpace could not load your hidden tools, so these switches are locked until you open MySpace again: ${stored.error.message}`)
   shownTools.disabled = true
 }
 show(home)

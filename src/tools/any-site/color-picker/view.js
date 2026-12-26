@@ -8,8 +8,8 @@ const { key, defaults } = colorPickerSettings
 const $ = (id) => document.getElementById(`color-picker-${id}`)
 let tab = null
 let settings = defaults
-let color = mytoolsColors.parse(EXAMPLES.hex)
-let hsv = mytoolsColors.toHsv(color)
+let color = myspaceColors.parse(EXAMPLES.hex)
+let hsv = myspaceColors.toHsv(color)
 let saveTimer = 0
 let copiedTimer = 0
 let wired = false
@@ -55,12 +55,12 @@ async function copy(text, hex) {
     }, 2500)
     await remember(hex)
   } catch (error) {
-    report(`MyTools could not copy the color: ${error.message}`)
+    report(`MySpace could not copy the color: ${error.message}`)
   }
 }
 
 function renderColor(source) {
-  const hex = mytoolsColors.toHex(color)
+  const hex = myspaceColors.toHex(color)
   $('swatch').style.background = hex
   $('plane').style.setProperty('--plane-hue', `hsl(${hsv.h} 100% 50%)`)
   $('thumb').style.left = `${hsv.s}%`
@@ -69,7 +69,7 @@ function renderColor(source) {
   if (source !== 'hue') $('hue').value = String(Math.round(hsv.h))
   for (const kind of Object.keys(KINDS)) {
     if (source === `input-${kind}`) continue
-    $(kind).value = mytoolsColors.format(color, kind)
+    $(kind).value = myspaceColors.format(color, kind)
     $(kind).removeAttribute('aria-invalid')
     $(`${kind}-error`).hidden = true
   }
@@ -77,10 +77,10 @@ function renderColor(source) {
 
 function setColor(next, source) {
   color = next
-  if (source !== 'plane' && source !== 'hue') hsv = mytoolsColors.toHsv(color)
+  if (source !== 'plane' && source !== 'hue') hsv = myspaceColors.toHsv(color)
   renderColor(source)
   clearTimeout(saveTimer)
-  saveTimer = setTimeout(() => chrome.storage.local.set({ [CURRENT]: mytoolsColors.toHex(color) }).catch(() => undefined), 300)
+  saveTimer = setTimeout(() => chrome.storage.local.set({ [CURRENT]: myspaceColors.toHex(color) }).catch(() => undefined), 300)
 }
 
 function renderHistory(history) {
@@ -95,10 +95,10 @@ function renderHistory(history) {
 }
 
 function choose(hex) {
-  const parsed = mytoolsColors.parse(hex)
+  const parsed = myspaceColors.parse(hex)
   if (!parsed) return
   setColor(parsed)
-  copy(mytoolsColors.format(parsed, settings.format), mytoolsColors.toHex(parsed))
+  copy(myspaceColors.format(parsed, settings.format), myspaceColors.toHex(parsed))
 }
 
 function pageState(name) {
@@ -109,7 +109,7 @@ function pageState(name) {
 
 function highlight(hex) {
   chrome.scripting
-    .executeScript({ target: { tabId: tab.id }, func: (value) => globalThis.mytoolsPageColors?.highlight(value), args: [hex] })
+    .executeScript({ target: { tabId: tab.id }, func: (value) => globalThis.myspacePageColors?.highlight(value), args: [hex] })
     .catch(() => undefined)
 }
 
@@ -117,7 +117,7 @@ async function analyze() {
   pageState('loading')
   try {
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: PAGE_FILES })
-    const [injection] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => globalThis.mytoolsPageColors.analyze() })
+    const [injection] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => globalThis.myspacePageColors.analyze() })
     const colors = injection?.result ?? []
     if (!colors.length) return pageState('empty')
     $('page').replaceChildren(...colors.map(({ hex, count }) => {
@@ -153,7 +153,7 @@ async function saveSettings(event) {
   } catch (error) {
     settings = previous
     renderSettings()
-    report(`MyTools could not save this setting: ${error.message}`)
+    report(`MySpace could not save this setting: ${error.message}`)
   }
 }
 
@@ -162,7 +162,7 @@ function planeAt(event) {
   const x = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1)
   const y = Math.min(Math.max((event.clientY - box.top) / box.height, 0), 1)
   hsv = { ...hsv, s: x * 100, v: (1 - y) * 100 }
-  setColor({ ...mytoolsColors.fromHsv(hsv), a: color.a }, 'plane')
+  setColor({ ...myspaceColors.fromHsv(hsv), a: color.a }, 'plane')
 }
 
 function wire() {
@@ -171,10 +171,10 @@ function wire() {
     report('')
     try {
       const answer = await chrome.runtime.sendMessage({ type: 'color-picker:start', tabId: tab.id })
-      if (!answer?.ok) throw new Error(answer?.message ?? 'MyTools did not answer.')
+      if (!answer?.ok) throw new Error(answer?.message ?? 'MySpace did not answer.')
       window.close()
     } catch (error) {
-      report(`MyTools could not start the eyedropper: ${error.message}`)
+      report(`MySpace could not start the eyedropper: ${error.message}`)
     }
   })
   const plane = $('plane')
@@ -191,16 +191,16 @@ function wire() {
     if (!moves[event.key]) return
     event.preventDefault()
     hsv = { ...hsv, s: Math.min(Math.max(hsv.s + moves[event.key][0], 0), 100), v: Math.min(Math.max(hsv.v + moves[event.key][1], 0), 100) }
-    setColor({ ...mytoolsColors.fromHsv(hsv), a: color.a }, 'plane')
+    setColor({ ...myspaceColors.fromHsv(hsv), a: color.a }, 'plane')
   })
   $('hue').addEventListener('input', () => {
     hsv = { ...hsv, h: Number($('hue').value) }
-    setColor({ ...mytoolsColors.fromHsv(hsv), a: color.a }, 'hue')
+    setColor({ ...myspaceColors.fromHsv(hsv), a: color.a }, 'hue')
   })
   for (const kind of Object.keys(KINDS)) {
     const input = $(kind)
     input.addEventListener('change', () => {
-      const parsed = mytoolsColors.parse(input.value)
+      const parsed = myspaceColors.parse(input.value)
       if (!parsed) {
         input.setAttribute('aria-invalid', 'true')
         $(`${kind}-error`).textContent = `Not a ${KINDS[kind]} color. Write it like ${EXAMPLES[kind]}.`
@@ -214,7 +214,7 @@ function wire() {
     })
   }
   for (const button of document.querySelectorAll('[data-copy]')) {
-    button.addEventListener('click', () => copy(mytoolsColors.format(color, button.dataset.copy), mytoolsColors.toHex(color)))
+    button.addEventListener('click', () => copy(myspaceColors.format(color, button.dataset.copy), myspaceColors.toHex(color)))
   }
   $('page-retry').addEventListener('click', analyze)
   $('settings').addEventListener('change', saveSettings)
@@ -222,7 +222,7 @@ function wire() {
   $('shortcut-button').addEventListener('click', () => {
     chrome.tabs
       .create({ url: 'chrome://extensions/shortcuts' })
-      .catch((error) => report(`MyTools could not open Chrome’s keyboard shortcuts page: ${error.message}`))
+      .catch((error) => report(`MySpace could not open Chrome’s keyboard shortcuts page: ${error.message}`))
   })
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && changes[HISTORY]) renderHistory(changes[HISTORY].newValue ?? [])
@@ -242,15 +242,15 @@ export async function open(currentTab) {
     const [synced, local] = await Promise.all([chrome.storage.sync.get(key), chrome.storage.local.get([HISTORY, CURRENT])])
     settings = { ...defaults, ...synced[key] }
     renderSettings()
-    const saved = mytoolsColors.parse(local[CURRENT] ?? '')
+    const saved = myspaceColors.parse(local[CURRENT] ?? '')
     if (saved) {
       color = saved
-      hsv = mytoolsColors.toHsv(color)
+      hsv = myspaceColors.toHsv(color)
     }
     renderColor()
     renderHistory(local[HISTORY] ?? [])
   } catch (error) {
-    report(`MyTools could not load the colors: ${error.message}`)
+    report(`MySpace could not load the colors: ${error.message}`)
   }
   try {
     const commands = await chrome.commands.getAll()
@@ -258,7 +258,7 @@ export async function open(currentTab) {
     $('shortcut-keys').textContent = shortcut || 'Not set'
     $('shortcut-button').textContent = shortcut ? 'Change' : 'Set'
   } catch (error) {
-    report(`MyTools could not load the keyboard shortcut: ${error.message}`)
+    report(`MySpace could not load the keyboard shortcut: ${error.message}`)
   }
   if (ok) analyze()
 }

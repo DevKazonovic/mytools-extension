@@ -8,14 +8,14 @@
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: FILES })
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      func: (url, options) => globalThis.mytoolsColorPicker.start(url, options),
+      func: (url, options) => globalThis.myspaceColorPicker.start(url, options),
       args: [image, settings],
     })
   }
 
   chrome.commands.onCommand.addListener((command, tab) => {
     if (command !== 'pick-color' || tab?.id === undefined) return
-    startPicker(tab).catch((error) => console.warn('MyTools could not start the color picker.', error.message))
+    startPicker(tab).catch((error) => console.warn('MySpace could not start the color picker.', error.message))
   })
 
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

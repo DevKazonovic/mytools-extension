@@ -708,7 +708,7 @@ function saveSettings(changes) {
       showErrors()
     },
     (error) => {
-      saveError = `MyTools could not save this setting: ${error.message}`
+      saveError = `MySpace could not save this setting: ${error.message}`
       showErrors()
     },
   )
@@ -737,7 +737,7 @@ function moveSelection(listId, step, onPick) {
 
 function start() {
   if (store) return
-  store = window.mytoolsGraphqlStore
+  store = window.myspaceGraphqlStore
   unsubscribe = store.subscribe(() => {
     if (view === 'requests') renderRequests()
   })
@@ -821,13 +821,13 @@ document.addEventListener('keydown', (event) => {
     renderSockets()
   }
 })
-window.addEventListener('mytools-graphql-shown', () => {
+window.addEventListener('myspace-graphql-shown', () => {
   shown = true
   start()
   render()
   syncPolling()
 })
-window.addEventListener('mytools-graphql-hidden', () => {
+window.addEventListener('myspace-graphql-hidden', () => {
   shown = false
   syncPolling()
 })
@@ -836,9 +836,9 @@ window.addEventListener('pagehide', () => unsubscribe?.())
 try {
   settings = { ...defaults, ...(await chrome.storage.sync.get(key))[key] }
 } catch (error) {
-  saveError = `MyTools could not load the GraphQL Inspector settings: ${error.message}`
+  saveError = `MySpace could not load the GraphQL Inspector settings: ${error.message}`
 }
-if (window.mytoolsGraphqlStore) {
+if (window.myspaceGraphqlStore) {
   shown = true
   start()
 }

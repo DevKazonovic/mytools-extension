@@ -1,5 +1,5 @@
 (() => {
-  const HOST_ID = 'mytools-screenshot-area'
+  const HOST_ID = 'myspace-screenshot-area'
   const STYLE = `
     .layer { position: fixed; inset: 0; cursor: crosshair; background: rgb(0 0 0 / 0.25); touch-action: none; }
     .layer.dragging { background: transparent; }
@@ -71,13 +71,13 @@
       if (!chosen || chosen.width < 4 || chosen.height < 4) return
       requestAnimationFrame(() => requestAnimationFrame(() => {
         chrome.runtime.sendMessage({ type: 'screenshot:area', ...chosen, viewport: innerWidth })
-          .catch((error) => console.warn('MyTools could not capture the area.', error.message))
+          .catch((error) => console.warn('MySpace could not capture the area.', error.message))
       }))
     })
 
     addEventListener('keydown', onKey, true)
   }
 
-  globalThis.mytoolsScreenshotArea ??= start
-  globalThis.mytoolsScreenshotArea()
+  globalThis.myspaceScreenshotArea ??= start
+  globalThis.myspaceScreenshotArea()
 })()
