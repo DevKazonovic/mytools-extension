@@ -76,7 +76,7 @@ function assertCapturable(url) {
   try {
     parsed = new URL(url)
   } catch {
-    throw new Error('MySpace could not read the address of this tab.')
+    throw new Error('MyTools could not read the address of this tab.')
   }
   const store = parsed.hostname === 'chromewebstore.google.com' || (parsed.hostname === 'chrome.google.com' && parsed.pathname.startsWith('/webstore'))
   if (!['http:', 'https:', 'file:'].includes(parsed.protocol) || store) {
@@ -92,7 +92,7 @@ async function inPage(tabId, func, args = []) {
 
 async function ensureActive(tabId) {
   const tab = await chrome.tabs.get(tabId)
-  if (!tab.active) throw new Error('The page left the screen, so MySpace stopped. Stay on the page until the screenshot opens.')
+  if (!tab.active) throw new Error('The page left the screen, so MyTools stopped. Stay on the page until the screenshot opens.')
   return tab
 }
 
@@ -148,7 +148,7 @@ async function captureArea(target) {
 async function capturePage(target) {
   await ensureActive(target.id)
   await chrome.scripting.executeScript({ target: { tabId: target.id }, files: [PAGE_FILE] })
-  const plan = await inPage(target.id, () => globalThis.myspaceScreenshot.prepare())
+  const plan = await inPage(target.id, () => globalThis.mytoolsScreenshot.prepare())
   try {
     const allColumns = steps(plan.width, plan.viewWidth)
     const columns = allColumns.slice(0, Math.max(1, Math.floor(MAX_WIDTH / (plan.viewWidth * plan.ratio))))
@@ -163,7 +163,7 @@ async function capturePage(target) {
     for (const [index, y] of rows.entries()) {
       for (const x of columns) {
         await ensureActive(target.id)
-        const at = await inPage(target.id, (left, top, firstRow, lastRow) => globalThis.myspaceScreenshot.show(left, top, firstRow, lastRow), [x, y, index === 0, index === rows.length - 1])
+        const at = await inPage(target.id, (left, top, firstRow, lastRow) => globalThis.mytoolsScreenshot.show(left, top, firstRow, lastRow), [x, y, index === 0, index === rows.length - 1])
         const bitmap = await grab(target.windowId)
         scale ||= bitmap.width / plan.viewport
         stitcher ??= new Stitcher(Math.round(width * scale), Math.round(height * scale))
@@ -177,7 +177,7 @@ async function capturePage(target) {
     showRunning('Putting the screenshot together…', 1)
     return { parts: await stitcher.finish(), scale, cut: rows.length < allRows.length || columns.length < allColumns.length }
   } finally {
-    await inPage(target.id, () => globalThis.myspaceScreenshot.restore()).catch(() => undefined)
+    await inPage(target.id, () => globalThis.mytoolsScreenshot.restore()).catch(() => undefined)
   }
 }
 
@@ -216,7 +216,7 @@ function showShot() {
   $('meta').hidden = false
   $('meta').textContent = [hostOf(shot.url), `${number.format(Math.round(cssWidth))} × ${number.format(Math.round(height / shot.scale))} px`, shot.takenAt.toLocaleString()].join(' · ')
   const notes = []
-  if (shot.cut) notes.push(`This page is longer than MySpace captures, so the screenshot holds its first ${number.format(MAX_SCREENS)} screens.`)
+  if (shot.cut) notes.push(`This page is longer than MyTools captures, so the screenshot holds its first ${number.format(MAX_SCREENS)} screens.`)
   if (shot.parts.length > 1) notes.push(`The page is too long for one image, so the screenshot is in ${shot.parts.length} parts. PNG and JPEG save each part as its own file, and the PDF puts each part on its own page.`)
   $('notes').textContent = notes.join(' ')
   $('notes').hidden = !notes.length
@@ -280,7 +280,7 @@ async function busy(text, work) {
   try {
     say(await work(), 'success')
   } catch (error) {
-    say(`MySpace couldn’t do that: ${messageOf(error)}`, 'error')
+    say(`MyTools couldn’t do that: ${messageOf(error)}`, 'error')
   } finally {
     buttons.forEach((button, index) => {
       button.disabled = !enabled[index]

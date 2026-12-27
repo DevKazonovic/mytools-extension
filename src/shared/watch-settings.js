@@ -1,5 +1,5 @@
 function watchSettings({ key, defaults }, apply) {
-  const replaced = `myspace-replaced:${key}`
+  const replaced = `mytools-replaced:${key}`
   const controller = new AbortController()
   document.dispatchEvent(new Event(replaced))
   document.addEventListener(replaced, () => controller.abort(), { once: true })
@@ -7,7 +7,7 @@ function watchSettings({ key, defaults }, apply) {
     .get(key)
     .then((stored) => ({ ...defaults, ...stored[key] }))
     .catch((error) => {
-      console.error(`MySpace could not read the settings in ${key}.`, error)
+      console.error(`MyTools could not read the settings in ${key}.`, error)
       return defaults
     })
     .then((settings) => {

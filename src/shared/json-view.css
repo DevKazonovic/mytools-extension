@@ -89,11 +89,11 @@
   display: none;
 }
 
-::highlight(myspace-find) {
+::highlight(mytools-find) {
   background-color: var(--amber-bg);
 }
 
-::highlight(myspace-find-current) {
+::highlight(mytools-find-current) {
   background-color: var(--accent);
   color: var(--bg);
 }

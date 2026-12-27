@@ -39,7 +39,7 @@
         chrome.action.setBadgeBackgroundColor({ tabId, color: '#c6613f' }).catch(() => undefined)
         chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }).catch(() => undefined)
       })
-      .catch((error) => console.warn('MySpace could not keep the videos it found.', error))
+      .catch((error) => console.warn('MyTools could not keep the videos it found.', error))
     tabWrites.set(tabId, write)
     return write
   }
@@ -62,7 +62,7 @@
         for (const job of finished.slice(20)) delete list[job.id]
         await chrome.storage.session.set({ 'video-downloader:jobs': list })
       })
-      .catch((error) => console.warn('MySpace could not keep a download’s progress.', error))
+      .catch((error) => console.warn('MyTools could not keep a download’s progress.', error))
     return jobWrite
   }
 
@@ -148,7 +148,7 @@
       await changeTab(tabId, (state) => {
         const found = state.items.find((each) => each.id === item.id)
         if (!found) return false
-        found.info = reply?.info ?? { error: reply?.error ?? 'MySpace could not read this stream.', protected: Boolean(reply?.protected) }
+        found.info = reply?.info ?? { error: reply?.error ?? 'MyTools could not read this stream.', protected: Boolean(reply?.protected) }
         const children = reply?.info?.children ?? []
         if (children.length) {
           state.hidden = [...new Set([...state.hidden, ...children])]
@@ -280,7 +280,7 @@
       await toPage(tabId, 'capture-start', { jobId: id, speed })
     } catch {
       await toOffscreen('abort', { jobId: id })
-      await changeJob(id, { fields: { state: 'failed', error: 'Reload the page, then start recording again. MySpace reaches pages that loaded after it was installed or updated.' } })
+      await changeJob(id, { fields: { state: 'failed', error: 'Reload the page, then start recording again. MyTools reaches pages that loaded after it was installed or updated.' } })
     }
     return id
   }
@@ -297,7 +297,7 @@
     } catch {
       await chrome.storage.session.remove(pendingKey(tabId))
       await toOffscreen('abort', { jobId: id })
-      await changeJob(id, { fields: { state: 'failed', error: 'Reload the YouTube page, then try again. MySpace reaches pages that loaded after it was installed or updated.' } })
+      await changeJob(id, { fields: { state: 'failed', error: 'Reload the YouTube page, then try again. MyTools reaches pages that loaded after it was installed or updated.' } })
     }
     return id
   }

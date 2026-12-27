@@ -1,6 +1,6 @@
 (() => {
-  if (globalThis.myspaceHideDistractions) return
-  globalThis.myspaceHideDistractions = true
+  if (globalThis.mytoolsHideDistractions) return
+  globalThis.mytoolsHideDistractions = true
 
   const ACTIONS = new Set(['enabled', 'autoplayOff'])
   let autoplayTimer = null
@@ -12,8 +12,8 @@
 
   function apply(settings) {
     const hidden = settings.enabled ? Object.keys(settings).filter((name) => !ACTIONS.has(name) && settings[name] === true) : []
-    if (hidden.length) document.documentElement.dataset.myspaceHide = hidden.join(' ')
-    else delete document.documentElement.dataset.myspaceHide
+    if (hidden.length) document.documentElement.dataset.mytoolsHide = hidden.join(' ')
+    else delete document.documentElement.dataset.mytoolsHide
     clearInterval(autoplayTimer)
     autoplayTimer = settings.enabled && settings.autoplayOff ? setInterval(turnOffAutoplay, 1000) : null
   }

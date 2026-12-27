@@ -7,7 +7,7 @@
       if (group.css) await chrome.scripting.insertCSS({ target, files: group.css })
       await chrome.scripting.executeScript({ target, files: group.js })
     } catch (error) {
-      console.warn(`MySpace could not restart its tools in ${tab.url}.`, error.message)
+      console.warn(`MyTools could not restart its tools in ${tab.url}.`, error.message)
     }
   }
 
@@ -17,7 +17,7 @@
       chrome.tabs
         .query({ url: group.matches })
         .then((tabs) => Promise.all(tabs.filter((tab) => !tab.discarded).map((tab) => inject(group, tab))))
-        .catch((error) => console.warn('MySpace could not list its open tabs.', error.message))
+        .catch((error) => console.warn('MyTools could not list its open tabs.', error.message))
     }
   })
 })()

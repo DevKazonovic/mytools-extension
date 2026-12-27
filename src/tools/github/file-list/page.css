@@ -1,4 +1,4 @@
-.myspace-file-list-button {
+.mytools-file-list-button {
   display: flex;
   flex: none;
   align-items: center;
@@ -13,33 +13,33 @@
   cursor: pointer;
 }
 
-.myspace-file-list-button:hover {
+.mytools-file-list-button:hover {
   color: var(--fgColor-default);
   background: var(--bgColor-neutral-muted);
 }
 
-.myspace-file-list-button:focus-visible {
+.mytools-file-list-button:focus-visible {
   outline: 2px solid var(--focus-outlineColor);
   outline-offset: -2px;
 }
 
-.myspace-file-list-button .octicon-chevron-right {
+.mytools-file-list-button .octicon-chevron-right {
   transform: rotate(90deg);
 }
 
-.myspace-file-list-button[aria-expanded='false'] .octicon-chevron-right {
+.mytools-file-list-button[aria-expanded='false'] .octicon-chevron-right {
   transform: none;
 }
 
-.myspace-file-list-button[aria-expanded='false']:dir(rtl) .octicon-chevron-right {
+.mytools-file-list-button[aria-expanded='false']:dir(rtl) .octicon-chevron-right {
   transform: rotate(180deg);
 }
 
-[data-myspace-file-list='collapsed'] > [data-testid='directory-content'] {
+[data-mytools-file-list='collapsed'] > [data-testid='directory-content'] {
   display: none;
 }
 
-[data-myspace-file-list='collapsed'] > :has([data-testid='latest-commit-details']) {
+[data-mytools-file-list='collapsed'] > :has([data-testid='latest-commit-details']) {
   border-end-start-radius: var(--borderRadius-medium);
   border-end-end-radius: var(--borderRadius-medium);
 }

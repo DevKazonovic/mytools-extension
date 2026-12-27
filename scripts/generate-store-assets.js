@@ -200,7 +200,7 @@ const tileSmall = () =>
     440,
     280,
     'clay',
-    `<div class="tile"><img class="mark" src="${ICON}" /><div><strong>MySpace</strong><span>${COPY.tagline}</span></div></div>`,
+    `<div class="tile"><img class="mark" src="${ICON}" /><div><strong>MyTools</strong><span>${COPY.tagline}</span></div></div>`,
     `
     .tile { height: 100%; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 0 28px; }
     .mark { width: 110px; height: 110px; flex: none; filter: drop-shadow(0 12px 24px rgba(92, 41, 20, 0.45)); }
@@ -214,7 +214,7 @@ const tileMarquee = (shots) =>
     1400,
     560,
     'clay',
-    `<div class="brand"><img class="mark" src="${ICON}" /><strong>MySpace</strong><span>${COPY.tagline}</span></div>
+    `<div class="brand"><img class="mark" src="${ICON}" /><strong>MyTools</strong><span>${COPY.tagline}</span></div>
     <div class="popup"><img src="${shots.home}" /></div>`,
     `
     .brand { position: absolute; left: 120px; top: 50%; transform: translateY(-50%); }
@@ -240,7 +240,7 @@ function serve() {
 }
 
 function extensionCopy() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'myspace-assets-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mytools-assets-'))
   fs.cpSync(SRC, dir, { recursive: true })
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'))
   manifest.host_permissions = [...manifest.host_permissions, 'http://127.0.0.1/*']
@@ -276,7 +276,7 @@ async function graphqlPanel(capture, base) {
   await panel.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
   await panel.evaluateOnNewDocument(() => {
     const listeners = new Set()
-    window.myspaceGraphqlStore = {
+    window.mytoolsGraphqlStore = {
       requests: [],
       subscribe(listener) {
         listeners.add(listener)
@@ -296,7 +296,7 @@ async function graphqlPanel(capture, base) {
   await sleep(400)
   await panel.evaluate(async (operations, host) => {
     const { readOperations } = await import('/tools/any-site/graphql-inspector/graphql.js')
-    const store = window.myspaceGraphqlStore
+    const store = window.mytoolsGraphqlStore
     for (const [index, operation] of operations.entries()) {
       const body = JSON.stringify({ data: operation.data })
       const request = {

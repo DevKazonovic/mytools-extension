@@ -22,7 +22,7 @@ async function save(event) {
     report('')
   } catch (error) {
     render(previous)
-    report(`MySpace could not save this setting: ${error.message}`)
+    report(`MyTools could not save this setting: ${error.message}`)
   }
 }
 
@@ -32,7 +32,7 @@ function wire() {
   $('details').addEventListener('click', () => {
     chrome.tabs
       .create({ url: `chrome://extensions/?id=${chrome.runtime.id}` })
-      .catch((error) => report(`MySpace could not open its details page: ${error.message}`))
+      .catch((error) => report(`MyTools could not open its details page: ${error.message}`))
   })
 }
 
@@ -44,7 +44,7 @@ export async function open() {
     render({ ...defaults, ...stored[key] })
   } catch (error) {
     for (const element of $('form').elements) element.disabled = true
-    report(`MySpace could not load the settings: ${error.message}`)
+    report(`MyTools could not load the settings: ${error.message}`)
   } finally {
     $('form').removeAttribute('aria-busy')
   }

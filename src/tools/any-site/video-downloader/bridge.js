@@ -28,7 +28,7 @@
       if (on) sessionStorage.setItem(FLAG, '1')
       else sessionStorage.removeItem(FLAG)
     } catch (error) {
-      console.warn('MySpace could not mark this page for saving.', error)
+      console.warn('MyTools could not mark this page for saving.', error)
     }
   }
 
@@ -56,7 +56,7 @@
       queue = queue
         .then(() => dataUrl(message.bytes))
         .then((data) => chrome.runtime.sendMessage({ type: 'video-downloader:chunk', jobId: id, buffer: `${frame}:${message.buffer}`, mime: message.mime, data }))
-        .catch((error) => console.warn('MySpace could not pass a piece of the recording on.', error))
+        .catch((error) => console.warn('MyTools could not pass a piece of the recording on.', error))
     }
   })
 
@@ -96,6 +96,6 @@
         if (reply?.value) begin(reply.value)
         else flag(false)
       })
-      .catch((error) => console.warn('MySpace could not pick up the video it was saving.', error))
+      .catch((error) => console.warn('MyTools could not pick up the video it was saving.', error))
   }
 })()

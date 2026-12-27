@@ -31,7 +31,7 @@
     import(chrome.runtime.getURL('tools/any-site/json-formatter/viewer.js'))
       .then(({ show }) => show(value, text, () => ticket === turn))
       .catch((error) => {
-        console.error('MySpace could not format this JSON page.', error)
+        console.error('MyTools could not format this JSON page.', error)
         restore()
       })
   }
